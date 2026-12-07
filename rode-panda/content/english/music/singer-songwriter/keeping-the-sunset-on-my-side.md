@@ -8,7 +8,7 @@ thumbasheader: true
 
 color: 'lime'
 
-official: "https://eltroubadour.com/albums/keeping-the-sunset-on-my-side"
+official: "https://music.tiamopastoor.com/albums/keeping-the-sunset-on-my-side"
 
 layoutDir: 'horizontal'
 resize: 1

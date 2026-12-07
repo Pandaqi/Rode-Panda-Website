@@ -10,7 +10,7 @@ thumb_bg: '#FEFEFE'
 
 color: 'grayscale'
 
-official: "https://eltroubadour.com/"
+official: "https://music.tiamopastoor.com/"
 source: https://github.com/Pandaqi/El-Troubadour
 
 layoutDir: 'horizontal'

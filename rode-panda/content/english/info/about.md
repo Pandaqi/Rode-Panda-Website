@@ -59,4 +59,4 @@ Visit them using the links below.
 * [Tiamo Pastoor](https://tiamopastoor.com) for all my writing
 * [Pandaqi](https://pandaqi.com) for all my games
 * [Pandaqi Tutorials](https://pandaqi.com/tutorials) for all my free educational courses
-* [El Troubadour](https://eltroubadour.com) for all my musical work
+* [El Troubadour](https://music.tiamopastoor.com) for all my musical work

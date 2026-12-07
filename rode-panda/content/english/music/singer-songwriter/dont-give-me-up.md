@@ -8,7 +8,7 @@ thumbasheader: true
 
 color: 'blue'
 
-official: "https://eltroubadour.com/albums/dont-give-me-up"
+official: "https://music.tiamopastoor.com/albums/dont-give-me-up"
 
 layoutDir: 'horizontal'
 resize: 1

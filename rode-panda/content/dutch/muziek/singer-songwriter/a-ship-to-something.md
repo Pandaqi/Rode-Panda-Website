@@ -8,7 +8,7 @@ thumbasheader: true
 
 color: 'pink'
 
-official: "https://eltroubadour.com/albums/a-ship-to-something"
+official: "https://music.tiamopastoor.com/albums/a-ship-to-something"
 
 layoutDir: 'horizontal'
 resize: 1

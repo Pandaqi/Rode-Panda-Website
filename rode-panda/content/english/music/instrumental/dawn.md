@@ -6,7 +6,7 @@ date: 2021-06-10
 thumb: dawn.webp
 thumbasheader: true
 
-official: "https://eltroubadour.com/albums/dawn"
+official: "https://music.tiamopastoor.com/albums/dawn"
 
 color: 'orange'
 layoutDir: 'horizontal'

@@ -9,7 +9,7 @@
 
 [home-message-2]
 	other = '''
-	<p>This place connects all my work. Each page is a summary that links to the &ldquo;official page&rdquo;.</p><p>You can also visit the official websites for each major area: <a href="https://tiamopastoor.com">Writing (Tiamo Pastoor)</a>, <a href="https://pandaqi.com">Games (Pandaqi)</a>, <a href="https://eltroubadour.com">Music (El Troubadour)</a>, and my large <a href="https://thewaywardmelody.com">Online Store (The Wayward Melody)</a>.</p>
+	<p>This place connects all my work. Each page is a summary that links to the &ldquo;official page&rdquo;.</p><p>You can also visit the official websites for each major area: <a href="https://tiamopastoor.com">Writing (Tiamo Pastoor)</a>, <a href="https://pandaqi.com">Games (Pandaqi)</a>, <a href="https://music.tiamopastoor.com">Music (El Troubadour)</a>, and my large <a href="https://thewaywardmelody.com">Online Store (The Wayward Melody)</a>.</p>
 '''
 
 # Misc

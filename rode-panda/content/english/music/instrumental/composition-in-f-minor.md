@@ -8,7 +8,7 @@ thumbasheader: true
 
 color: 'bluedark'
 
-official: "https://eltroubadour.com/albums/composition-in-f-minor"
+official: "https://music.tiamopastoor.com/albums/composition-in-f-minor"
 
 layoutDir: 'horizontal'
 

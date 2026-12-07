@@ -6,7 +6,7 @@ date: 2019-04-25
 thumb: dusk.webp
 thumbasheader: true
 
-official: "https://eltroubadour.com/albums/dusk"
+official: "https://music.tiamopastoor.com/albums/dusk"
 
 color: 'blue'
 layoutDir: 'horizontal'

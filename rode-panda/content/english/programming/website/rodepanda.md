@@ -8,7 +8,7 @@ ongoing: true
 thumb: rodepanda.webp
 color: 'red'
 
-official: "https://rodepanda.com"
+official: "https://portfolio.tiamopastoor.com"
 source: https://github.com/Pandaqi/Rode-Panda-Website
 
 categories: ["programming", "design"]

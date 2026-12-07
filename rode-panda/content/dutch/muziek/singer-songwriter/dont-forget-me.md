@@ -9,7 +9,7 @@ thumbasheader: true
 
 color: 'beige'
 
-official: "https://eltroubadour.com/albums/dont-forget-me"
+official: "https://music.tiamopastoor.com/albums/dont-forget-me"
 
 layoutDir: 'horizontal'
 resize: 2

@@ -29,4 +29,4 @@ Visitors can use this as well. From the game page, you can create your own "word
 
 Additionally, I had to build my own small "dictionary" for this game. I needed a list of easy and common English words for this game. (Any difficult or abstract words cannot work with these rules. They wouldn't be fun for a party game in any case.) 
 
-This snowballed into a huge system for managing words, targeted at (word) games: [PQ_WORDS](https://rodepanda.com/en/writing/misc/pq-words).
+This snowballed into a huge system for managing words, targeted at (word) games: [PQ-WORDS](https://portfolio.tiamopastoor.com/en/writing/misc/pq-words).

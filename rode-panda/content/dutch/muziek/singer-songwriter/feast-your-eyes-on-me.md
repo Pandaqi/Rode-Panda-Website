@@ -8,7 +8,7 @@ thumbasheader: true
 
 color: 'turquoise'
 
-official: "https://eltroubadour.com/albums/feast-your-eyes-on-me"
+official: "https://music.tiamopastoor.com/albums/feast-your-eyes-on-me"
 
 layoutDir: 'horizontal'
 resize: 2

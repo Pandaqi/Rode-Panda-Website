@@ -8,7 +8,7 @@ thumbasheader: true
 
 color: 'red'
 
-official: "https://eltroubadour.com/albums/is-it-too-much-to-ask"
+official: "https://music.tiamopastoor.com/albums/is-it-too-much-to-ask"
 
 layoutDir: 'horizontal'
 resize: 2

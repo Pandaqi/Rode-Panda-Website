@@ -60,4 +60,4 @@ Klik de links hieronder om ze te bezoeken.
 * [Tiamo Pastoor](https://tiamopastoor.com) voor mijn schrijfwerk
 * [Pandaqi](https://pandaqi.com) voor mijn spellenwerk
 * [Pandaqi Tutorials](https://pandaqi.com/tutorials) voor mijn gratis cursussen
-* [El Troubadour](https://eltroubadour.com) voor mijn muzikale werk
+* [El Troubadour](https://music.tiamopastoor.com) voor mijn muzikale werk
