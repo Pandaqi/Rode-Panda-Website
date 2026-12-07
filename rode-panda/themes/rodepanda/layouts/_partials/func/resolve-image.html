@@ -1,0 +1,11 @@
+{{- $page := .context -}}
+{{- $name := .name -}}
+{{- $res := $page.Resources.GetMatch $name -}}
+{{- if not $res -}}
+  {{- range $page.Translations -}}
+    {{- if not $res -}}
+      {{- $res = .Resources.GetMatch $name -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $res -}}

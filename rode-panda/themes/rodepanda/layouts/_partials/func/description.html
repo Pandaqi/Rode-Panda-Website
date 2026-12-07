@@ -1,0 +1,8 @@
+{{- $page := . -}}
+{{- $desc := $page.Description -}}
+{{- if not $desc -}}
+  {{- if $page.IsPage -}}{{- $desc = $page.Summary | plainify | htmlUnescape -}}{{- end -}}
+{{- end -}}
+{{- if not $desc -}}{{- $desc = site.Params.description -}}{{- end -}}
+{{- $desc = $desc | strings.TrimSpace | truncate 158 -}}
+{{- return $desc -}}

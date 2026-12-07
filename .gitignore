@@ -1,2 +1,5 @@
 public/
 private/
+resources/_gen/
+tmp/
+_gen/

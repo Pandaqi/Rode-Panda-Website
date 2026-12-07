@@ -1,59 +1,110 @@
-# Translations for HOME PAGE
-[homepage-feature]
-	other = "My latest project is "
+# Site chrome
+[tagline]
+	other = "Freelance artist & maker in the Netherlands"
 
-[home-message-1]
-	other = '''
-	<p>Welcome to <a href="/en/info/about">Red Panda</a>'s portfolio! This home page is just a glimpse.</p><p>Take a journey through my numerous works concerning <a href="/en/categories/writing">Writing</a>, <a href="/en/categories/programming">Programming</a>, <a href="/en/categories/design">Design</a>, and <a href="/en/categories/music">Music</a>.</p><p>Or <a href="/en/info/contact">contact me</a> for your next project.</p>
-'''
+[skip-to-content]
+	other = "Skip to content"
 
-[home-message-2]
-	other = '''
-	<p>This place connects all my work. Each page is a summary that links to the &ldquo;official page&rdquo;.</p><p>You can also visit the official websites for each major area: <a href="https://tiamopastoor.com">Writing (Tiamo Pastoor)</a>, <a href="https://pandaqi.com">Games (Pandaqi)</a>, <a href="https://music.tiamopastoor.com">Music (El Troubadour)</a>, and my large <a href="https://thewaywardmelody.com">Online Store (The Wayward Melody)</a>.</p>
-'''
+[nav-primary]
+	other = "Main navigation"
 
-# Misc
+[nav-work]
+	other = "Work"
+
+[nav-about]
+	other = "About"
+
+[nav-contact]
+	other = "Contact"
+
+[nav-portfolio]
+	other = "Portfolio"
+
+[hire-me]
+	other = "Hire me"
+
+[home]
+	other = "Home"
+
+[breadcrumb]
+	other = "Breadcrumb"
+
+[banner-home-alt]
+	other = "Illustrated Rode Panda banner: a red panda in a tree above the portfolio."
+
+[banner-compact-alt]
+	other = "Decorative Rode Panda banner with a branch and leaves."
+
+# Homepage
+[services]
+	other = "What I do"
+
+[start-project]
+	other = "Start a project"
+
+[see-work]
+	other = "See the work"
+
+[browse-all]
+	other = "Browse all work"
+
+[how-title]
+	other = "How a project works"
+
+[how-lead]
+	other = "No agency, no layers. You talk to the person doing the work."
+
+[how-1-title]
+	other = "Tell me the idea"
+
+[how-1-text]
+	other = "A rough sketch, a deadline, a problem. Tell me what you need and what it is for."
+
+[how-2-title]
+	other = "You get a plan and a price"
+
+[how-2-text]
+	other = "I reply with what I would make, how long it takes, and what it costs. No fixed rate — the quote fits the project."
+
+[how-3-title]
+	other = "We build it, in the open"
+
+[how-3-text]
+	other = "You see the work as it grows, with clear moments to give feedback. Half up front, half when you are happy."
+
+# Calls to action
+[cta-title]
+	other = "Have a project in mind?"
+
+[cta-text]
+	other = "I am available for freelance work. Tell me what you are making and I will tell you how I would approach it — no obligation."
+
+[cta-button]
+	other = "Start the conversation"
+
+[available]
+	other = "Available for freelance work"
+
+# Project pages
+[visit-project]
+	other = "Visit the project"
+
+[devlog]
+	other = "Read the devlog"
+
+[source-code]
+	other = "View the source"
+
+[project-links]
+	other = "Project links"
+
+[no-results-short]
+	other = "Nothing here yet."
+
 [no-results-message]
 	other = "<p>Sorry, there are no results here.</p><p>That doesn't necessarily mean there are no projects of this type. They might simply be stashed somewhere else.</p><p>For example, a picture book involves both <em>writing</em> and <em>design</em>.</p>"
 
-# Translations for FOOTER
-[language-picker]
-	other = 'Switch language'
-
-[goto-top]
-	other = 'Go to top'
-
-[goto-bottom]
-	other = 'Go to bottom'
-
-[random-project]
-	other = 'Random project'
-
-[latest-project]
-	other = 'Latest project'
-
-[main-websites]
-	other = 'My websites'
-
-# Translations for METADATA
-[official-page]
-	other = 'Official page'
-
-[official-page-explanation]
-	other = 'Official page for this project'
-
-[devlog-page]
-	other = "(Developer) Diary"
-
-[devlog-page-explanation]
-	other = "A diary about the process of creating this project"
-
-[source-page]
-	other = "Source (Code)"
-
-[source-page-explanation]
-	other = "The public code and assets from this project"
-
+# Metadata
 [professional]
 	other = 'professional'
 
@@ -72,20 +123,63 @@
 [ongoing]
 	other = 'ongoing'
 
-# Translations for BREADCRUMBS
-[tags]
-	other = 'tags'
+# Navigation and footer
+[language-picker]
+	other = 'Switch language'
+
+[goto-top]
+	other = 'Go to top'
+
+[goto-bottom]
+	other = 'Go to bottom'
+
+[random-project]
+	other = 'Random project'
+
+[main-websites]
+	other = 'My websites'
 
 [categories]
 	other = 'categories'
 
-[nl]
-	other = 'nederlands'
+[tags]
+	other = 'tags'
 
-[en]
-	other = 'english'
+[more]
+	other = 'More'
 
-# Translations for CATEGORIES and TAGS
+[footer-blurb]
+	other = "Board games, websites, videogames, books, illustration and music — designed and built by one maker in the Netherlands."
+
+[footer-rights]
+	other = "All work is my own, unless stated otherwise."
+
+[pagination]
+	other = "Pagination"
+
+[page]
+	other = "Page"
+
+[previous]
+	other = "Previous"
+
+[next]
+	other = "Next"
+
+# 404
+[404-title]
+	other = "This page went missing."
+
+[404-text]
+	other = "The link may be old, or the page may have moved. The work is still here."
+
+[404-home]
+	other = "Back to the portfolio"
+
+[404-contact]
+	other = "Contact me"
+
+# Category and tag labels (English content)
 [writing]
 	other = 'writing'
 
@@ -109,3 +203,43 @@
 
 [website]
 	other = 'website'
+
+# Remaining tag labels
+[collection]
+	other = 'collection'
+
+[editorial]
+	other = 'editorial'
+
+[education]
+	other = 'education'
+
+[fiction]
+	other = 'fiction'
+
+[games]
+	other = 'games'
+
+[instrumental]
+	other = 'instrumental'
+
+[invention]
+	other = 'invention'
+
+[non-fiction]
+	other = 'non-fiction'
+
+[published]
+	other = 'published'
+
+[singer-songwriter]
+	other = 'singer-songwriter'
+
+[stories]
+	other = 'stories'
+
+[tutorials]
+	other = 'tutorials'
+
+[menu]
+	other = 'Menu'

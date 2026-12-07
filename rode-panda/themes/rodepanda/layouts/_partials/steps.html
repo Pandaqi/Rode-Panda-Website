@@ -1,0 +1,18 @@
+<section class="section">
+    <div class="container">
+        <header class="section__head">
+            <h2 class="section__title">{{ i18n "how-title" }}</h2>
+            <p class="section__lead">{{ i18n "how-lead" }}</p>
+        </header>
+        <ol class="steps">
+            {{- range seq 3 }}
+            {{- $i := . }}
+            <li class="step">
+                <span class="step__num">{{ printf "%02d" $i }}</span>
+                <h3 class="step__title">{{ i18n (printf "how-%d-title" $i) }}</h3>
+                <p class="step__text">{{ i18n (printf "how-%d-text" $i) }}</p>
+            </li>
+            {{- end }}
+        </ol>
+    </div>
+</section>

@@ -1,0 +1,9 @@
+{{- $page := . -}}
+{{- $url := $page.Permalink -}}
+{{- if or $page.IsSection (eq $page.Kind "taxonomy") (eq $page.Kind "term") -}}
+  {{- $pag := partial "func/paginator.html" $page -}}
+  {{- if gt $pag.PageNumber 1 -}}
+    {{- $url = $pag.URL | absURL -}}
+  {{- end -}}
+{{- end -}}
+{{- return $url -}}

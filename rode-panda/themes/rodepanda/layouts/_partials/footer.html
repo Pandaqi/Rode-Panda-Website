@@ -1,105 +1,61 @@
-<footer id="footer">
-	<div class="footer-image">
-		<picture>
-			<source srcset="/theme/webp/testfooter_mobile.webp" media="(max-width: 660px)" />
-			<img src="/theme/webp/testfooter.webp" loading="lazy" decoding="async" class="sitewide-banner banner-with-overlay" alt="Website footer for Rode Panda, green-forest background for navigation and menu." />
-		</picture>
-	</div>
-
-	<div class="footer-container">
-		<!-- Switch language -->
-		<aside class="footer-widget">
-			{{ partial "language-picker.html" . }}
-
-			<!-- Category overview -->
-			<!-- REMARK: no need to translate these with i18n, as they already ARE local to language -->
-			<h3>{{ i18n "categories" | humanize }}</h3>
-			<nav class="taxonomy-cloud">
-				<ul>
-					{{ range $key, $value := .Site.Taxonomies.categories }}
-						{{ $url := printf "/categories/%s" $key | relLangURL }}
-						<li><a class="fake-button" href="{{ $url }}">{{ $key | humanize }}</a></li>
-					{{ end }}
-				</ul>
-			</nav>
-		</aside>
-
-		<!-- Tag overview -->
-		<aside class="footer-widget">
-			<h3>{{ i18n "tags" | humanize }}</h3>
-			<nav class="taxonomy-cloud">
-				<ul>
-					{{ range $key, $value := .Site.Taxonomies.tags }}
-						{{ $url := printf "/tags/%s" $key | relLangURL }}
-						<li><a class="fake-button" href="{{ $url }}">{{ $key | humanize }}</a></li>
-					{{ end }}
-				</ul>
-			</nav>
-		</aside>
-
-		<!-- Latest/highlighted project -->
-		<aside class="footer-widget">
-			<h3>{{ i18n "latest-project" }}</h3>
-			<div>
-				{{ $latest_post := index .Site.RegularPages 0 }}
-				<p>
-					{{ i18n "homepage-feature" }}
-					<a href="{{ $latest_post.RelPermalink }}">{{ $latest_post.Title }}</a>.
-				</p>
-				<p>{{ $latest_post.Params.blurb }}</p>
-			</div>
-
-			<!-- Links to my major websites -->
-			<h3>{{ i18n "main-websites" | humanize }}</h3>
-			<nav class="taxonomy-cloud">
-				<ul>
-					<li><a class="fake-button" href="https://thewaywardmelody.com">The Wayward Melody (Store)</a></li>
-					<li><a class="fake-button" href="https://tiamopastoor.com">Tiamo Pastoor (Books)</a></li>
-					<li><a class="fake-button" href="https://pandaqi.com">Pandaqi (Games)</a></li>
-					<li><a class="fake-button" href="https://pandaqi.com/tutorials">Pandaqi (Tutorials)</a></li>
-					<li><a class="fake-button" href="https://music.tiamopastoor.com">El Troubadour (Music)</a></li>
-				</ul>
-			</nav>
-		</aside>
-
-		<!-- Go to top/header -->
-		<aside class="footer-widget">
-			<h3>Bonus</h3>
-			<button id="gotoTopBtn" style="display:block;">{{ i18n "goto-top" }}</button>
-			<button id="randProjBtn" style="display:block;">{{ i18n "random-project" }}</button>
-		</aside>
-
-	</div>
-</footer>
-
-<!-- Deferred loading of non-critical CSS -->
-<!-- @NOTE: Comment this out to test what it looks like WITHOUT this -->
-{{ if not .Site.Params.testOnlyCriticalStyle }}
-	{{ $options := (dict "targetPath" "css/style.css" "outputStyle" "compressed" "transpiler" "dartsass") }}
-	{{ $style := resources.Get "sass/style.scss" | css.Sass $options | minify }}
-	<script async defer>
-		const head = document.getElementsByTagName("head")[0];
-		let cssLink = document.createElement("link");
-	
-		cssLink.rel = "stylesheet";
-		cssLink.href = "{{ $style.RelPermalink }}";
-		cssLink.type = "text/css";
-	
-		head.appendChild(cssLink);
-	</script>
-{{ end }}
-
-{{- $all_pages := (where .Site.RegularPages "Section" "!=" "") | shuffle | first 20 -}}
-{{- $list := slice }}
-{{- range $all_pages -}}
-    {{- $list = $list | append .RelPermalink -}}
+{{- $about := site.GetPage "/info/about" -}}
+{{- $contact := site.GetPage "/info/contact" -}}
+{{- $pages := where site.RegularPages "Section" "!=" "info" -}}
+{{- $random := slice -}}
+{{- range first 30 $pages -}}
+    {{- $random = $random | append .RelPermalink -}}
 {{- end -}}
-{{- $list := delimit $list "," }}
+{{- $footerBanner := resources.Get "img/banner-footer.webp" -}}
+{{- $footerBannerMobile := resources.Get "img/banner-footer-mobile.webp" -}}
+<footer class="site-footer" id="footer">
+    <div class="site-footer__inner container container--wide">
+        <div class="site-footer__brand">
+            <a class="site-footer__name" href="{{ site.Home.RelPermalink }}">{{ site.Params.brand }}</a>
+            <p class="site-footer__text">{{ i18n "footer-blurb" }}</p>
+            <p class="site-footer__status"><span class="dot" aria-hidden="true"></span>{{ i18n "available" }}</p>
+            <a class="btn btn--primary" href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>
+        </div>
 
-<span style="display:none;" id="hidden-hugo-metadata" data-pages="{{ $list }}"></span>
+        <nav class="site-footer__col" aria-label="{{ i18n "categories" }}">
+            <h2 class="site-footer__heading">{{ i18n "categories" }}</h2>
+            <ul class="site-footer__list">
+                {{- range site.Taxonomies.categories.Alphabetical }}
+                <li><a class="link" href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a></li>
+                {{- end }}
+            </ul>
+        </nav>
 
-<!-- Deferred loading of Fonts = huge speed boost -->
-{{ $build_options := dict "targetPath" "js/main.bundle.js" -}}
-{{ $js := resources.Get "js/main.ts" | js.Build $build_options | resources.Minify }}
-<script src="{{ $js.RelPermalink }}" async defer></script>
+        <nav class="site-footer__col" aria-label="{{ i18n "main-websites" }}">
+            <h2 class="site-footer__heading">{{ i18n "main-websites" }}</h2>
+            <ul class="site-footer__list">
+                {{- range site.Params.websites }}
+                <li><a class="link" href="{{ .url }}" rel="noopener">{{ .name }}{{ with .label }} <span class="muted">({{ . }})</span>{{ end }}</a></li>
+                {{- end }}
+            </ul>
+        </nav>
 
+        <div class="site-footer__col">
+            <h2 class="site-footer__heading">{{ i18n "more" }}</h2>
+            <ul class="site-footer__list">
+                <li><a class="link" href="{{ site.Home.RelPermalink }}#work">{{ i18n "nav-work" }}</a></li>
+                {{- with $about }}<li><a class="link" href="{{ .RelPermalink }}">{{ i18n "nav-about" }}</a></li>{{ end }}
+                {{- with $contact }}<li><a class="link" href="{{ .RelPermalink }}">{{ i18n "nav-contact" }}</a></li>{{ end }}
+                <li><button class="link link--button" type="button" id="gotoTopBtn">{{ i18n "goto-top" }}</button></li>
+                <li class="site-footer__lang"><span class="site-footer__heading site-footer__heading--inline">{{ i18n "language-picker" }}</span> {{ partial "language-picker.html" . }}</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="site-footer__legal container container--wide">
+        <p>© {{ now.Format "2006" }} {{ site.Params.author }} · {{ i18n "footer-rights" }}</p>
+    </div>
+
+    <div class="site-footer__art">
+        <picture>
+            <source media="(max-width: 660px)" srcset="{{ $footerBannerMobile.RelPermalink }}" width="{{ $footerBannerMobile.Width }}" height="{{ $footerBannerMobile.Height }}">
+            <img class="site-footer__img" src="{{ $footerBanner.RelPermalink }}" width="{{ $footerBanner.Width }}" height="{{ $footerBanner.Height }}" alt="" loading="lazy" decoding="async">
+        </picture>
+    </div>
+
+    <span hidden id="site-pages" data-pages="{{ delimit $random "," }}"></span>
+</footer>

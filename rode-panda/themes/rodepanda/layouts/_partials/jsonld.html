@@ -1,0 +1,98 @@
+{{- $langCode := site.Language.LanguageCode | default site.Language.Lang -}}
+{{- $siteURL := site.Home.Permalink -}}
+{{- $canonical := partial "func/canonical.html" . -}}
+{{- $desc := partial "func/description.html" . -}}
+{{- $personID := printf "%s#person" $siteURL -}}
+{{- $orgID := printf "%s#business" $siteURL -}}
+{{- $webID := printf "%s#website" $siteURL -}}
+{{- $pageID := printf "%s#webpage" $canonical -}}
+{{- $email := printf "mailto:%s" site.Params.email -}}
+
+{{- $person := dict
+  "@type" "Person"
+  "@id" $personID
+  "name" site.Params.author
+  "alternateName" site.Params.brand
+  "jobTitle" site.Params.jobTitle
+  "url" $siteURL
+  "email" $email
+  "address" (dict "@type" "PostalAddress" "addressCountry" site.Params.countryCode)
+  "sameAs" site.Params.sameAs
+-}}
+
+{{- $og := partial "func/banner.html" . -}}
+{{- $image := $og.desktop.Permalink -}}
+{{- if not .IsHome -}}
+  {{- $image = (partial "func/hero.html" .).Permalink -}}
+{{- end -}}
+
+{{- $business := dict
+  "@type" "ProfessionalService"
+  "@id" $orgID
+  "name" site.Params.brand
+  "description" site.Params.description
+  "url" $siteURL
+  "image" $image
+  "email" $email
+  "founder" (dict "@id" $personID)
+  "address" (dict "@type" "PostalAddress" "addressCountry" site.Params.countryCode)
+  "areaServed" (dict "@type" "Country" "name" site.Params.country)
+  "priceRange" "€€"
+  "sameAs" site.Params.sameAs
+-}}
+
+{{- $website := dict
+  "@type" "WebSite"
+  "@id" $webID
+  "url" $siteURL
+  "name" site.Title
+  "description" site.Params.description
+  "inLanguage" $langCode
+  "publisher" (dict "@id" $orgID)
+-}}
+
+{{- $webpage := dict
+  "@type" "WebPage"
+  "@id" $pageID
+  "url" $canonical
+  "name" .Title
+  "description" $desc
+  "isPartOf" (dict "@id" $webID)
+  "about" (dict "@id" $orgID)
+  "inLanguage" $langCode
+-}}
+
+{{- $graph := slice $person $business $website $webpage -}}
+
+{{- if .IsPage -}}
+  {{- $work := dict
+    "@type" "CreativeWork"
+    "@id" (printf "%s#work" .Permalink)
+    "name" .Title
+    "description" $desc
+    "url" .Permalink
+    "datePublished" (.Date.Format "2006-01-02")
+    "inLanguage" $langCode
+    "creator" (dict "@id" $personID)
+    "image" $image
+    "keywords" (delimit (union (.Params.categories | default slice) (.Params.tags | default slice)) ", ")
+    "isPartOf" (dict "@id" $webID)
+  -}}
+  {{- $graph = $graph | append $work -}}
+{{- end -}}
+
+{{- if not .IsHome -}}
+  {{- $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" (i18n "home") "item" $siteURL) -}}
+  {{- $pos := 2 -}}
+  {{- range .Ancestors.Reverse -}}
+    {{- if not .IsHome -}}
+      {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" $pos "name" .Title "item" .Permalink) -}}
+      {{- $pos = add $pos 1 -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" $pos "name" $.Title "item" $canonical) -}}
+  {{- $graph = $graph | append (dict "@type" "BreadcrumbList" "itemListElement" $crumbs) -}}
+{{- end -}}
+
+{{- $data := dict "@context" "https://schema.org" "@graph" $graph -}}
+<script type="application/ld+json">{{ $data | jsonify | safeJS }}</script>

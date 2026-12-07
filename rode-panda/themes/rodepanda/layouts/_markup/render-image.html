@@ -1,2 +1,8 @@
-{{ $img_url := .Destination }}
-{{ partial "show-image.html" (dict "context" . "img_url" $img_url) }}
+{{- $dest := .Destination -}}
+{{- $res := .Page.Resources.GetMatch $dest -}}
+{{- if not $res -}}{{- $res = .Page.Resources.GetMatch (strings.TrimPrefix "./" $dest) -}}{{- end -}}
+{{- if $res -}}
+{{ partial "img.html" (dict "res" $res "alt" .Text "sizes" "(max-width: 720px) 100vw, 720px" "widths" (slice 480 960)) }}
+{{- else -}}
+<img src="{{ $dest | safeURL }}" alt="{{ .Text }}" loading="lazy" decoding="async">
+{{- end -}}

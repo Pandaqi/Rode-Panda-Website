@@ -1,59 +1,110 @@
-# Translations for HOME PAGE
-[homepage-feature]
-	other = "Mijn laatste project is "
+# Site chrome
+[tagline]
+	other = "Freelance kunstenaar & maker in Nederland"
 
-[home-message-1]
-	other = '''
-	<p>Welkom bij <a href="/nl/info/over/">Rode Panda</a>'s portfolio! Deze startpagina is slechts een kleine greep uit mijn werk.</p><p>Ga op avontuur door mijn vele werken omtrent <a href="/nl/categories/schrijven/">Schrijven</a>, <a href="/nl/categories/programmeren">Programmeren</a>, <a href="/nl/categories/ontwerpen/">Ontwerpen</a>, en <a href="/nl/categories/muziek/">Muziek</a></p><p>Of <a href="/nl/info/contact/">contacteer mij</a> voor uw volgende project.</p>
-'''
+[skip-to-content]
+	other = "Ga naar de inhoud"
 
-[home-message-2]
-	other = '''
-	<p>Deze website verbindt al mijn werk. Elke pagina is een samenvatting die verwijst naar de &ldquo;officiële pagina&rdquo;.</p><p>Mijn belangrijkste werkgebieden hebben ook elk hun eigen website: <a href="https://tiamopastoor.com">Schrijven (Tiamo Pastoor)</a>, <a href="https://pandaqi.com">Spellen (Pandaqi)</a>, <a href="https://music.tiamopastoor.com">Muziek (El Troubadour)</a>, en mijn grote <a href="https://thewaywardmelody.com">Webshop (The Wayward Melody)</a>.</p>
-'''
+[nav-primary]
+	other = "Hoofdnavigatie"
 
-# Misc
+[nav-work]
+	other = "Werk"
+
+[nav-about]
+	other = "Over mij"
+
+[nav-contact]
+	other = "Contact"
+
+[nav-portfolio]
+	other = "Portfolio"
+
+[hire-me]
+	other = "Huur mij in"
+
+[home]
+	other = "Home"
+
+[breadcrumb]
+	other = "Kruimelpad"
+
+[banner-home-alt]
+	other = "Geïllustreerde Rode Panda-banner: een rode panda in een boom boven het portfolio."
+
+[banner-compact-alt]
+	other = "Decoratieve Rode Panda-banner met een tak en bladeren."
+
+# Homepage
+[services]
+	other = "Wat ik doe"
+
+[start-project]
+	other = "Start een project"
+
+[see-work]
+	other = "Bekijk het werk"
+
+[browse-all]
+	other = "Bekijk al het werk"
+
+[how-title]
+	other = "Hoe een project verloopt"
+
+[how-lead]
+	other = "Geen bureau, geen tussenlagen. Je spreekt de persoon die het werk doet."
+
+[how-1-title]
+	other = "Vertel me je idee"
+
+[how-1-text]
+	other = "Een ruwe schets, een deadline, een probleem. Vertel wat je nodig hebt en waar het voor is."
+
+[how-2-title]
+	other = "Je krijgt een plan en een prijs"
+
+[how-2-text]
+	other = "Ik reageer met wat ik zou maken, hoe lang het duurt en wat het kost. Geen vast tarief — de offerte past bij het project."
+
+[how-3-title]
+	other = "We bouwen het, open en bloot"
+
+[how-3-text]
+	other = "Je ziet het werk groeien, met duidelijke momenten om feedback te geven. De helft vooraf, de helft als je tevreden bent."
+
+# Calls to action
+[cta-title]
+	other = "Heb je een project in gedachten?"
+
+[cta-text]
+	other = "Ik ben beschikbaar voor freelancewerk. Vertel me wat je maakt en ik vertel je hoe ik het zou aanpakken — zonder verplichting."
+
+[cta-button]
+	other = "Begin het gesprek"
+
+[available]
+	other = "Beschikbaar voor freelancewerk"
+
+# Project pages
+[visit-project]
+	other = "Bekijk het project"
+
+[devlog]
+	other = "Lees het dagboek"
+
+[source-code]
+	other = "Bekijk de broncode"
+
+[project-links]
+	other = "Projectlinks"
+
+[no-results-short]
+	other = "Hier is nog niets."
+
 [no-results-message]
 	other = "<p>Sorry, hier zijn geen resultaten.</p><p>Dat betekent niet per sé dat er geen projecten van dit type zijn. Ze kunnen ook simpelweg ergens anders zijn neergezet.</p><p>Bijvoorbeeld, een prentenboek zou in zowel de categorie <em>schrijven</em> als <em>ontwerpen</em> passen.</p>"
 
-# Translations for FOOTER
-[language-picker]
-	other = 'Taal veranderen'
-
-[goto-top]
-	other = 'Terug naar boven'
-
-[goto-bottom]
-	other = 'Ga naar beneden'
-
-[random-project]
-	other = 'Willekeurig project'
-
-[latest-project]
-	other = 'Laatste project'
-
-[main-websites]
-	other = 'Mijn websites'
-
-# Translations for METADATA
-[official-page]
-	other = 'Officiële pagina'
-
-[official-page-explanation]
-	other = 'De officiële pagina voor dit project'
-
-[devlog-page]
-	other = "Dagboek"
-
-[devlog-page-explanation]
-	other = "Het ontwikkelaarsdagboek over dit project"
-
-[source-page]
-	other = "Broncode"
-
-[source-page-explanation]
-	other = "De code en bestanden achter dit project"
-
+# Metadata
 [professional]
 	other = 'professioneel'
 
@@ -72,40 +123,126 @@
 [ongoing]
 	other = 'nog steeds bezig'
 
-# Translations for BREADCRUMBS
-[tags]
-	other = 'tags'
+# Navigation and footer
+[language-picker]
+	other = 'Taal veranderen'
+
+[goto-top]
+	other = 'Terug naar boven'
+
+[goto-bottom]
+	other = 'Ga naar beneden'
+
+[random-project]
+	other = 'Willekeurig project'
+
+[main-websites]
+	other = 'Mijn websites'
 
 [categories]
 	other = 'categorieën'
 
-[nl]
-	other = 'nederlands'
+[tags]
+	other = 'tags'
 
-[en]
-	other = 'english'
+[more]
+	other = 'Meer'
 
-# Translations for CATEGORIES and TAGS
-[writing]
+[footer-blurb]
+	other = "Bordspellen, websites, computerspellen, boeken, illustratie en muziek — ontworpen en gebouwd door één maker in Nederland."
+
+[footer-rights]
+	other = "Al het werk is van mijzelf, tenzij anders vermeld."
+
+[pagination]
+	other = "Paginering"
+
+[page]
+	other = "Pagina"
+
+[previous]
+	other = "Vorige"
+
+[next]
+	other = "Volgende"
+
+# 404
+[404-title]
+	other = "Deze pagina is zoek."
+
+[404-text]
+	other = "De link is misschien oud, of de pagina is verplaatst. Het werk staat er nog."
+
+[404-home]
+	other = "Terug naar het portfolio"
+
+[404-contact]
+	other = "Neem contact op"
+
+# Category and tag labels (Dutch content)
+[schrijven]
 	other = 'schrijven'
 
-[music]
+[muziek]
 	other = 'muziek'
 
-[design]
+[ontwerpen]
 	other = 'ontwerpen'
 
-[programming]
+[programmeren]
 	other = 'programmeren'
 
-[picturebook]
+[prentenboek]
 	other = 'prentenboek'
 
-[videogame]
+[computerspel]
 	other = 'computerspel'
 
-[boardgame]
+[bordspel]
 	other = 'bordspel'
 
 [website]
 	other = 'website'
+
+# Remaining tag labels
+[collectie]
+	other = 'collectie'
+
+[editorial]
+	other = 'editorial'
+
+[fictie]
+	other = 'fictie'
+
+[gepubliceerd]
+	other = 'gepubliceerd'
+
+[instrumentaal]
+	other = 'instrumentaal'
+
+[non-fictie]
+	other = 'non-fictie'
+
+[onderwijs]
+	other = 'onderwijs'
+
+[singer-songwriter]
+	other = 'singer-songwriter'
+
+[spellen]
+	other = 'spellen'
+
+[tutorials]
+	other = 'tutorials'
+
+[uitvinding]
+	other = 'uitvinding'
+
+[verhalen]
+	other = 'verhalen'
+
+[videogame]
+	other = 'videogame'
+
+[menu]
+	other = 'Menu'

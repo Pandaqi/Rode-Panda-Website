@@ -1,0 +1,5 @@
+{{- $res := . -}}
+{{- if gt $res.Width 1200 -}}
+  {{- $res = $res.Resize "1200x webp q80" -}}
+{{- end -}}
+{{- return $res -}}

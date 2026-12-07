@@ -1,0 +1,30 @@
+<div class="meta">
+    <time class="meta__item" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_medium" }}</time>
+
+    {{- with .Params.type }}
+    <span class="meta__item">{{ i18n . | default (. | humanize) }}</span>
+    {{- end }}
+
+    {{- if .Params.ongoing }}<span class="meta__item">{{ i18n "ongoing" }}</span>{{ end }}
+    {{- if .Params.unfinished }}<span class="meta__item">{{ i18n "unfinished" }}</span>{{ end }}
+
+    <span class="meta__item">{{ if .Params.assignment }}{{ i18n "assignment" }}{{ else }}{{ i18n "own-project" }}{{ end }}</span>
+
+    {{- range .Params.categories }}
+    {{- $term := . }}
+    {{- $label := i18n $term | default ($term | humanize) }}
+    <a class="chip chip--link" href="{{ printf "/categories/%s" $term | relLangURL }}">
+        {{- if in site.Params.iconSlugs $term }}<span class="metadata-icon icon--{{ $term }}" aria-hidden="true"></span>{{ end }}
+        {{ $label }}
+    </a>
+    {{- end }}
+
+    {{- range .Params.tags }}
+    {{- $term := . }}
+    {{- $label := i18n $term | default ($term | humanize) }}
+    <a class="chip chip--link" href="{{ printf "/tags/%s" $term | relLangURL }}">
+        {{- if in site.Params.iconSlugs $term }}<span class="metadata-icon icon--{{ $term }}" aria-hidden="true"></span>{{ end }}
+        {{ $label }}
+    </a>
+    {{- end }}
+</div>

@@ -1,0 +1,28 @@
+{{ define "main" }}
+{{- $paginator := partial "func/paginator.html" . -}}
+{{- $label := i18n .Data.Plural | default .Title | humanize -}}
+<section class="section">
+    <div class="container container--wide">
+        <header class="section__head">
+            <h1 class="section__title">{{ $label }}</h1>
+            {{- with .Content }}<div class="section__lead prose">{{ . }}</div>{{ end }}
+        </header>
+    </div>
+
+    {{- if $paginator.Pages }}
+    <nav class="tile-grid" aria-label="{{ $label }}">
+        {{- range $i, $p := $paginator.Pages }}
+            {{ partial "tile.html" (dict "page" $p "order" (add $i 1)) }}
+        {{- end }}
+    </nav>
+    {{- else }}
+    <div class="container">
+        <div class="muted">{{ i18n "no-results-message" | safeHTML }}</div>
+    </div>
+    {{- end }}
+
+    <nav class="pager-wrap" aria-label="{{ i18n "pagination" }}">
+        {{ partial "pagination.html" $paginator }}
+    </nav>
+</section>
+{{ end }}

@@ -1,0 +1,16 @@
+{{- $page := . -}}
+{{- $thumb := $page.Params.thumb -}}
+{{- $res := false -}}
+{{- if $thumb -}}
+  {{- $base := replaceRE `\.[^.]+$` "" $thumb -}}
+  {{- $candidates := slice (printf "%s-namelogo.*" $base) (printf "%s-header.*" $base) $thumb -}}
+  {{- range $candidates -}}
+    {{- if not $res -}}
+      {{- $res = partial "func/resolve-image.html" (dict "context" $page "name" .) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $res -}}
+  {{- $res = resources.Get "img/placeholder-header.webp" -}}
+{{- end -}}
+{{- return $res -}}

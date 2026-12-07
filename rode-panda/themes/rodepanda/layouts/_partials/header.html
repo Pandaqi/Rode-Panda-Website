@@ -1,21 +1,41 @@
-{{ $header_type := "big-header" }}
-{{ if not .IsHome }}
-	{{ $header_type = "small-header" }}
-{{ end }}
+{{- $b := partial "func/banner.html" . -}}
+{{- $contact := site.GetPage "/info/contact" -}}
+{{- $about := site.GetPage "/info/about" -}}
+<header class="site-header{{ if .IsHome }} site-header--home{{ end }}">
+    <div class="site-header__art">
+        <picture>
+            <source media="(max-width: 660px)" srcset="{{ $b.mobile.RelPermalink }}" width="{{ $b.mobile.Width }}" height="{{ $b.mobile.Height }}">
+            <img class="site-header__img"
+                src="{{ $b.desktop.RelPermalink }}"
+                width="{{ $b.desktop.Width }}" height="{{ $b.desktop.Height }}"
+                alt="{{ $b.alt }}"
+                fetchpriority="high" decoding="async">
+        </picture>
+    </div>
 
-<header class="{{ $header_type }}">
-	{{ if .IsHome }}
-    	<a id="gotoBottomBtn" class="header-logo-link" style="cursor:pointer;">
-			<picture>
-				<source srcset="/theme/webp/testheader_mobile.webp" media="(max-width: 660px)" />
-				<img src="/theme/webp/testheader.webp" loading="lazy" decoding="async" class="sitewide-banner" alt="Website header for Rode Panda showing name and tree decorations." />
-			</picture>
-    	</a>
-	{{ else }}
-		<picture>
-			<source srcset="/theme/webp/testheader_small_mobile.webp" media="(max-width: 660px)" />
-			<img src="/theme/webp/testheader_small.webp" loading="lazy" decoding="async" class="sitewide-banner banner-with-overlay" alt="Minimized website header for Rode Panda showing a branch and breadcrumbs leading to this page." />
-		</picture>
-		{{ partial "breadcrumbs.html" . }}
-	{{ end }}
+    <div class="site-header__overlay container container--wide">
+        {{- if not .IsHome }}{{ partial "breadcrumbs.html" . }}{{ end }}
+
+        <div class="site-header__actions">
+            {{ partial "language-picker.html" . }}
+            {{- with $contact }}
+            <a class="btn btn--primary btn--sm" href="{{ .RelPermalink }}">{{ i18n "hire-me" }}</a>
+            {{- end }}
+            <details class="menu">
+                <summary class="menu__toggle" aria-label="{{ i18n "menu" }}">
+                    <span class="menu__bars" aria-hidden="true"></span>
+                </summary>
+                <nav class="menu__panel" aria-label="{{ i18n "nav-primary" }}">
+                    <a class="menu__link" href="{{ site.Home.RelPermalink }}#work">{{ i18n "nav-work" }}</a>
+                    {{- with $about }}<a class="menu__link" href="{{ .RelPermalink }}">{{ i18n "nav-about" }}</a>{{ end }}
+                    {{- with $contact }}<a class="menu__link" href="{{ .RelPermalink }}">{{ i18n "nav-contact" }}</a>{{ end }}
+                    <a class="menu__link" href="{{ "categories" | relLangURL }}">{{ i18n "categories" }}</a>
+                    <a class="menu__link" href="{{ "tags" | relLangURL }}">{{ i18n "tags" }}</a>
+                    <button class="menu__link menu__link--button" type="button" id="randProjBtn">{{ i18n "random-project" }}</button>
+                    <a class="menu__link" href="#footer">{{ i18n "goto-bottom" }}</a>
+                    <span class="menu__lang">{{ partial "language-picker.html" . }}</span>
+                </nav>
+            </details>
+        </div>
+    </div>
 </header>

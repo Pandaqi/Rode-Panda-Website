@@ -1,0 +1,20 @@
+{{- $contact := site.GetPage "/info/contact" -}}
+<section class="hero container">
+    {{- with .Params.kicker }}<p class="hero__kicker">{{ . }}</p>{{ end }}
+    <h1 class="hero__title">{{ .Title }}</h1>
+    {{- with .Params.lead }}<p class="hero__lead">{{ . }}</p>{{ end }}
+    {{- with .Params.services }}
+    <ul class="chips mt-5" aria-label="{{ i18n "services" }}">
+        {{- range . }}<li class="chip">{{ . }}</li>{{ end }}
+    </ul>
+    {{- end }}
+    <div class="hero__actions">
+        {{- with $contact }}<a class="btn btn--primary btn--lg" href="{{ .RelPermalink }}">{{ i18n "start-project" }}</a>{{ end }}
+        <a class="btn btn--lg" href="#work">{{ i18n "see-work" }}</a>
+    </div>
+    {{- with .Params.proof }}
+    <ul class="hero__proof">
+        {{- range . }}<li class="hero__proof-item">{{ . }}</li>{{ end }}
+    </ul>
+    {{- end }}
+</section>

@@ -1,0 +1,13 @@
+{{- $desktop := resources.Get "img/banner-small.webp" -}}
+{{- $mobile := resources.Get "img/banner-small-mobile.webp" -}}
+{{- $alt := i18n "banner-compact-alt" -}}
+{{- if .IsHome -}}
+  {{- $desktop = resources.Get "img/banner-home.webp" -}}
+  {{- $mobile = resources.Get "img/banner-home-mobile.webp" -}}
+  {{- $alt = i18n "banner-home-alt" -}}
+{{- end -}}
+{{- $dw := int (math.Min $desktop.Width 1600) -}}
+{{- $mw := int (math.Min $mobile.Width 800) -}}
+{{- $desktop = $desktop.Resize (printf "%dx webp q82" $dw) -}}
+{{- $mobile = $mobile.Resize (printf "%dx webp q82" $mw) -}}
+{{- return dict "desktop" $desktop "mobile" $mobile "alt" $alt -}}

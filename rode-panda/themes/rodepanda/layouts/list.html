@@ -1,39 +1,27 @@
 {{ define "main" }}
+{{- $paginator := partial "func/paginator.html" . -}}
+<section class="section">
+    <div class="container container--wide">
+        <header class="section__head">
+            <h1 class="section__title">{{ .Title }}</h1>
+            {{- with .Content }}<div class="section__lead prose">{{ . }}</div>{{ end }}
+        </header>
+    </div>
 
-<section class="list-page-content-container">
-	<h1>{{ .Title | humanize }}</h1>
-	<div>
-		{{ .Content }}
-	</div>
+    {{- if $paginator.Pages }}
+    <nav class="tile-grid" aria-label="{{ .Title }}">
+        {{- range $i, $p := $paginator.Pages }}
+            {{ partial "tile.html" (dict "page" $p "order" (add $i 1)) }}
+        {{- end }}
+    </nav>
+    {{- else }}
+    <div class="container">
+        <p class="muted">{{ i18n "no-results-short" }}</p>
+    </div>
+    {{- end }}
+
+    <nav class="pager-wrap" aria-label="{{ i18n "pagination" }}">
+        {{ partial "pagination.html" $paginator }}
+    </nav>
 </section>
-
-	
-<nav class="grid">
-	{{ $full_list := .Paginator.Pages }}
-	{{ $real_folder_name := .CurrentSection.Title | lower }}
-
-	<!-- List all pages directly underneath -->
-	<!-- For top-level sections, however, this only gives a few new _sections_, so in that case list ALL projects underneath its umbrella -->
-	{{ if .IsSection }}
-		{{ $full_list = union .Pages (where .Site.RegularPages "Section" $real_folder_name) }}
-	{{ end }}
-
-	{{ range $full_list }}
-		{{ partial "grid-summary.html" . }}
-	{{ end }}
-</nav>
-
-{{ if eq (len $full_list) 0 }}
-	<section class="list-page-content-container">
-		<h3>Sorry!</h3>
-		<div>
-			{{ i18n "no-results-message" | safeHTML }}
-		</div>
-	</section>
-{{ end }}
-
-<nav class="page-navigation">
-	{{ partial "pagination.html" . }}
-</nav>
-
 {{ end }}

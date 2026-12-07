@@ -1,0 +1,206 @@
+// ---------------------------------------------------------------------------
+// TOKENS — the only place in the stylesheet where literal values are allowed.
+// Every utility and component below reads from these custom properties.
+// ---------------------------------------------------------------------------
+
+$font-sizes: (
+  xs: 0.75rem,
+  sm: 0.875rem,
+  base: 1.3125rem,
+  md: 1.4375rem,
+  lg: 1.5rem,
+  xl: max(3vw, 1.875rem),
+  2xl: max(4.1vw, 3rem),
+  display: max(6vw, 4rem),
+);
+
+$spaces: (
+  0: 0,
+  1: 0.25rem,
+  2: 0.5rem,
+  3: 0.75rem,
+  4: 1rem,
+  5: 1.5rem,
+  6: 2rem,
+  7: 3rem,
+  8: 4rem,
+);
+
+$radii: (
+  sm: 0.35rem,
+  md: 0.6rem,
+  lg: 1rem,
+  pill: 999rem,
+);
+
+$shadows: (
+  sm: 0 0.15rem 0.4rem rgba(0, 0, 0, 0.25),
+  md: 0 0.35rem 1rem rgba(0, 0, 0, 0.3),
+  lg: 0 0.6rem 2rem rgba(0, 0, 0, 0.35),
+);
+
+$bp-xs: 400px;
+$bp-nav: 420px;
+$bp-sm: 560px;
+$bp-banner: 660px;
+$bp-md: 720px;
+$bp-lg: 900px;
+
+// name: background, foreground, frame/border, banner filter, bright surface
+$palettes: (
+  "default": (bg: #492c1d, fg: #ffe4d9, border: #000000, filter: none),
+  "red": (bg: #5b1313, fg: #ffd2d2, border: #d81d1d, filter: hue-rotate(350deg)),
+  "green": (bg: #0c4a0c, fg: #d9fdd9, border: #37a337, filter: hue-rotate(90deg)),
+  "blue": (bg: #11344e, fg: #cbf3ff, border: #2b6e9f, filter: hue-rotate(200deg)),
+  "purple": (bg: #520f52, fg: #fbdcfb, border: #812f81, filter: hue-rotate(270deg)),
+  "pink": (bg: #90115f, fg: #ffbbeb, border: #c7465c, filter: hue-rotate(315deg)),
+  "bluedark": (bg: #1e114e, fg: #d6cbff, border: #313191, filter: hue-rotate(230deg)),
+  "turquoise": (bg: #093e28, fg: #caf3e0, border: #2d775b, filter: hue-rotate(120deg)),
+  "lime": (bg: #4e810f, fg: #e9ffd3, border: #6d9418, filter: hue-rotate(60deg)),
+  "yellow": (bg: #dfba2b, fg: #382a02, border: #717125, filter: hue-rotate(30deg), bright: true),
+  "orange": (bg: #fc843c, fg: #492a03, border: #e68910, filter: hue-rotate(15deg), bright: true),
+  "brown": (bg: #572f05, fg: #f9e1bc, border: #7f320c, filter: none),
+  "grayscale": (bg: #303030, fg: #ececec, border: #6a6a6a, filter: grayscale(1)),
+  "black": (bg: #303030, fg: #ececec, border: #6a6a6a, filter: grayscale(1)),
+  "beige": (bg: #ffe0b0, fg: #120c02, border: #d2a96a, filter: hue-rotate(10deg), bright: true),
+);
+
+$icon-index: (
+  "writing": 0, "music": 1, "design": 2, "programming": 3,
+  "instrumental": 4, "singer-songwriter": 5, "published": 6, "tutorials": 7,
+  "stories": 8, "invention": 9, "collection": 10, "picturebook": 11,
+  "website": 12, "boardgame": 13, "videogame": 14, "education": 15,
+  "theatre": 16, "fiction": 17, "non-fiction": 18, "editorial": 19, "miscellaneous": 20,
+  "schrijven": 0, "muziek": 1, "ontwerpen": 2, "programmeren": 3,
+  "instrumentaal": 4, "gepubliceerd": 6, "verhalen": 8, "uitvinding": 9,
+  "collectie": 10, "prentenboek": 11, "bordspel": 13, "computerspel": 14,
+  "onderwijs": 15, "theater": 16, "fictie": 17, "non-fictie": 18, "overig": 20,
+);
+
+:root {
+  // Typography
+  --font-body: "Vollkorn", Calibri, Georgia, serif;
+  --font-display: "RodePanda", Georgia, serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --lh-tight: 1.12;
+  --lh-base: 1.7;
+  --tracking-wide: 0.12em;
+
+  @each $name, $value in $font-sizes {
+    --fs-#{$name}: #{$value};
+  }
+
+  // Spacing
+  @each $step, $value in $spaces {
+    --s-#{$step}: #{$value};
+  }
+
+  // Radii and shadows
+  @each $name, $value in $radii {
+    --r-#{$name}: #{$value};
+  }
+  @each $name, $value in $shadows {
+    --shadow-#{$name}: #{$value};
+  }
+
+  // Motion
+  --dur-fast: 0.15s;
+  --dur: 0.25s;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --lift: -0.1rem;
+  --tile-hover-scale: 1.04;
+
+  // Focus ring
+  --focus-width: 0.18rem;
+  --focus-offset: 0.2rem;
+
+  // Layout
+  --w-page: 78rem;
+  --w-narrow: 46rem;
+  --w-wide: 90rem;
+  --z-hover: 50;
+  --border-w: 1px;
+  --w-menu: 14rem;
+
+  // Header / breadcrumbs over artwork
+  --fs-crumb: 1rem;
+  --c-on-image-shadow: 0 0.1rem 0.35rem rgba(0, 0, 0, 0.85);
+  --c-overlay-hover: rgba(255, 255, 255, 0.8);
+  --c-overlay-hover-fg: #120c02;
+  --c-overlay-panel: rgba(24, 14, 9, 0.94);
+  --c-overlay-control: rgba(0, 0, 0, 0.35);
+  --menu-bar-h: 0.13rem;
+  --menu-bar-gap: 0.38rem;
+  --footer-art-overlap: 0rem;
+  --footer-blend-shadow: 0 0 0.35rem rgba(0, 0, 0, 0.8);
+
+  // Artwork
+  --img-mask: url("/theme/grid-item-mask.webp");
+  --img-icons: url("/theme/metadata-icons.webp");
+  --icon-size: 1.25rem;
+
+  // Grid
+  --tile: 7.5rem;
+  --tile-gap: 1.25rem;
+  --tile-pad: 0.625rem;
+  --tile-span: 1;
+  --tile-rowspan: 1;
+  --tile-title-lines: 2;
+  --tile-scrim: linear-gradient(rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0) 62%);
+  --tile-text-shadow: 0 0 0.25rem rgba(0, 0, 0, 0.9);
+  --icon-shadow: drop-shadow(0 0 0.1rem rgba(0, 0, 0, 0.55));
+
+  // Small decorations
+  --dot: 0.55rem;
+  --dot-sm: 0.4rem;
+  --dot-halo: 0.18rem;
+  --c-online: #7ed07e;
+  --c-online-halo: rgba(126, 208, 126, 0.22);
+
+  // Constant accents (used across every palette)
+  --c-cta-bg: #ffe4d9;
+  --c-cta-fg: #3a1f10;
+  --c-on-image: #ffffff;
+  --c-nav-fg: #f7ece6;
+  --c-nav-hover: rgba(255, 255, 255, 0.12);
+
+  // Swatches for transparent thumbnails
+  --swatch-espresso: #2f1604;
+  --swatch-gold: #deb256;
+  --swatch-paper: #fefefe;
+  --swatch-peach: #ffaa88;
+  --swatch-green: #68963f;
+
+  // Default palette (dark scheme)
+  --c-bg: #492c1d;
+  --c-fg: #ffe4d9;
+  --c-frame: #000000;
+  --c-surface: rgba(0, 0, 0, 0.28);
+  --c-surface-strong: rgba(0, 0, 0, 0.55);
+  --c-border-soft: rgba(255, 255, 255, 0.18);
+  --c-link: #ffffff;
+  --banner-filter: none;
+}
+
+@each $name, $p in $palettes {
+  [data-palette="#{$name}"] {
+    --c-bg: #{map-get($p, bg)};
+    --c-fg: #{map-get($p, fg)};
+    --c-frame: #{map-get($p, border)};
+    --banner-filter: #{map-get($p, filter)};
+    --c-link: #{map-get($p, fg)};
+  }
+}
+
+// Bright palettes need dark-on-light surfaces instead of light-on-dark ones.
+@each $name, $p in $palettes {
+  @if map-has-key($p, bright) {
+    [data-palette="#{$name}"] {
+      --c-surface: rgba(255, 255, 255, 0.55);
+      --c-surface-strong: rgba(255, 255, 255, 0.78);
+      --c-border-soft: rgba(0, 0, 0, 0.2);
+      --c-cta-bg: #2b1a0d;
+      --c-cta-fg: #ffe4d9;
+    }
+  }
+}

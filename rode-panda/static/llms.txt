@@ -1,0 +1,43 @@
+# Rode Panda — portfolio of Tiamo Pastoor
+
+> Freelance artist and maker based in the Netherlands. Board game design, web design
+> and development, illustration, writing (fiction, non-fiction, picture books), music
+> and videogames. One maker for projects that need more than one skill.
+
+## Contact
+
+- Email: harmonize@tiamopastoor.com
+- Available for freelance projects and collaborations.
+- Working language: English and Dutch. Based in the Netherlands, working remotely.
+
+## What he does
+
+- Board game design and prototyping (200+ designs, including published and print-and-play titles).
+- Websites and web applications: design, front-end and back-end.
+- Videogames and interactive tools.
+- Illustration, card art and book covers.
+- Writing: novels, picture books, non-fiction and theatre.
+- Music: composition, production and performance as El Troubadour.
+
+## Main pages
+
+- Portfolio home: https://portfolio.tiamopastoor.com/en/
+- Dutch home: https://portfolio.tiamopastoor.com/nl/
+- About and working principles: https://portfolio.tiamopastoor.com/en/info/about/
+- Contact: https://portfolio.tiamopastoor.com/en/info/contact/
+- All categories: https://portfolio.tiamopastoor.com/en/categories/
+
+## Elsewhere
+
+- Books: https://tiamopastoor.com
+- Games: https://pandaqi.com
+- Tutorials: https://pandaqi.com/tutorials
+- Music: https://music.tiamopastoor.com
+- Store: https://thewaywardmelody.com
+
+## Notes
+
+- The portfolio summarises each project and links to its official page, which holds
+  the downloads, updates and full documentation.
+- Each project page lists its discipline (design, programming, writing, music),
+  date, and whether it was a personal project or an assignment.

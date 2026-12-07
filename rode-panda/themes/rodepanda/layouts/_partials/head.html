@@ -1,27 +1,128 @@
+{{- $siteTitle := site.Title -}}
+{{- $langCode := site.Language.LanguageCode | default site.Language.Lang -}}
+
+{{- $pager := false -}}
+{{- if or .IsSection (eq .Kind "taxonomy") (eq .Kind "term") -}}
+  {{- $pager = partial "func/paginator.html" . -}}
+{{- end -}}
+{{- $pageNumber := 1 -}}
+{{- with $pager }}{{ $pageNumber = .PageNumber }}{{ end -}}
+
+{{- $label := .Title -}}
+{{- if .IsHome -}}
+  {{- $label = printf "%s · %s" $siteTitle (i18n "tagline") -}}
+{{- else if eq .Kind "taxonomy" -}}
+  {{- $label = i18n .Data.Plural | default .Title | humanize -}}
+{{- end -}}
+{{- if gt $pageNumber 1 -}}
+  {{- $label = printf "%s — %s %d" $label (i18n "page") $pageNumber -}}
+{{- end -}}
+{{- $title := $label -}}
+{{- if not .IsHome -}}{{- $title = printf "%s · %s" $label $siteTitle -}}{{- end -}}
+
+{{- $desc := partial "func/description.html" . -}}
+{{- $canonical := partial "func/canonical.html" . -}}
+
+{{- $banner := partial "func/banner.html" . -}}
+{{- $og := $banner.desktop -}}
+{{- if not .IsHome -}}
+  {{- $og = partial "func/hero.html" . -}}
+{{- end -}}
+{{- if lt $og.Width 600 -}}
+  {{- $og = resources.Get "img/banner-home.webp" -}}
+{{- end -}}
+{{- $og = partial "func/ogimage.html" $og -}}
+
+{{- $favicon := partial "func/favicon.html" . -}}
+{{- $fav180 := (resources.Get "img/favicon.png").Resize "180x180 png" -}}
+{{- $fav192 := (resources.Get "img/favicon.png").Resize "192x192 png" -}}
+
+{{- $manifest := dict
+  "name" (printf "%s — %s" $siteTitle site.Params.author)
+  "short_name" site.Params.brand
+  "start_url" site.Home.RelPermalink
+  "display" "standalone"
+  "background_color" site.Params.themeColor
+  "theme_color" site.Params.themeColor
+  "icons" (slice
+    (dict "src" $fav192.RelPermalink "sizes" "192x192" "type" "image/png")
+    (dict "src" $favicon.RelPermalink "sizes" "32x32" "type" "image/png")
+  )
+-}}
+{{- $manifestRes := resources.FromString "site.webmanifest" ($manifest | jsonify) | fingerprint -}}
+
 <head>
-    <meta charset="utf-8">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ $title }}</title>
+  <meta name="description" content="{{ $desc }}">
+  <meta name="author" content="{{ site.Params.author }}">
+  <link rel="canonical" href="{{ $canonical }}">
 
-    <!-- Basic metadata stuff -->
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="robots" content="index, follow">
+  {{- if or (eq .Kind "404") .Params.noindex }}
+  <meta name="robots" content="noindex, nofollow">
+  {{- else }}
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  {{- end }}
 
-    <!-- OpenGraph Tags included, only on articles -->
-    {{ if .Summary }}
-	    <meta property="og:type" content="article" />
-		<meta property="og:title" content="{{ .Title }}" />
-		<meta property="og:description" content="{{ .Summary }}" />
-		<meta property="og:image" content="{{ .Params.thumb }}" />
-		<meta property="og:url" content="{{ .RelPermalink }}" />
-		<meta property="og:site_name" content="Rode Panda | Portfolio" />
-	{{ end }}
+  {{- if eq $pageNumber 1 }}
+  {{- range .AllTranslations }}
+  <link rel="alternate" hreflang="{{ .Language.LanguageCode | default .Lang }}" href="{{ .Permalink }}">
+  {{- end }}
+  {{- $defaultLang := (index site.Sites 0).Language.Lang -}}
+  {{- $xdefault := . -}}
+  {{- range .AllTranslations }}{{ if eq .Lang $defaultLang }}{{ $xdefault = . }}{{ end }}{{ end }}
+  <link rel="alternate" hreflang="x-default" href="{{ $xdefault.Permalink }}">
+  {{- end }}
 
-    <!-- Only load critical CSS first, rest comes after it (external spritesheet) -->
-    {{ $options := (dict "targetPath" "css/critical.css" "outputStyle" "compressed" "transpiler" "dartsass") }}
-    {{ $crit_style := resources.Get "sass/critical.scss" | css.Sass $options | minify }}
-    <link rel="stylesheet" type="text/css" href="{{ $crit_style.RelPermalink }}">
+  {{- with .OutputFormats.Get "rss" }}
+  <link rel="alternate" type="application/rss+xml" title="{{ $siteTitle }}" href="{{ .Permalink }}">
+  {{- end }}
 
-    <link rel="icon"  type="image/png" href="{{ .Site.Params.favicon | absURL }}">
-    
-	<!-- Display correct (perhaps concatenated) site title -->
-    <title>{{ partial "func/get-site-title.html" . }}</title>
+  <meta property="og:site_name" content="{{ $siteTitle }}">
+  <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+  <meta property="og:title" content="{{ if .IsHome }}{{ $title }}{{ else }}{{ $label }}{{ end }}">
+  <meta property="og:description" content="{{ $desc }}">
+  <meta property="og:url" content="{{ $canonical }}">
+  <meta property="og:locale" content="{{ replace $langCode "-" "_" }}">
+  {{- range .AllTranslations }}{{ if ne .Lang $.Lang }}
+  <meta property="og:locale:alternate" content="{{ replace (.Language.LanguageCode | default .Lang) "-" "_" }}">
+  {{- end }}{{ end }}
+  <meta property="og:image" content="{{ $og.Permalink }}">
+  <meta property="og:image:width" content="{{ $og.Width }}">
+  <meta property="og:image:height" content="{{ $og.Height }}">
+  <meta property="og:image:alt" content="{{ .Title }}">
+  {{- if .IsPage }}
+  <meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+  {{- with .Params.categories }}{{ range first 4 . }}
+  <meta property="article:section" content="{{ . | humanize }}">
+  {{- end }}{{ end }}
+  {{- with .Params.tags }}{{ range . }}
+  <meta property="article:tag" content="{{ . }}">
+  {{- end }}{{ end }}
+  {{- end }}
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ if .IsHome }}{{ $title }}{{ else }}{{ $label }}{{ end }}">
+  <meta name="twitter:description" content="{{ $desc }}">
+  <meta name="twitter:image" content="{{ $og.Permalink }}">
+
+  <meta name="theme-color" content="{{ site.Params.themeColor }}">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ $favicon.RelPermalink }}">
+  <link rel="icon" type="image/png" sizes="192x192" href="{{ $fav192.RelPermalink }}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ $fav180.RelPermalink }}">
+  <link rel="manifest" href="{{ $manifestRes.RelPermalink }}">
+
+  {{- /* Above-the-fold banner: the LCP element on every page. */}}
+  <link rel="preload" as="image" href="{{ $banner.desktop.RelPermalink }}" media="(min-width: 661px)">
+  <link rel="preload" as="image" href="{{ $banner.mobile.RelPermalink }}" media="(max-width: 660px)">
+  <link rel="preload" as="font" type="font/woff2" href="/theme/vollkorn-regular.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/theme/rodepanda.woff2" crossorigin>
+
+  {{- $options := dict "targetPath" "css/style.css" "outputStyle" "compressed" "transpiler" "dartsass" }}
+  {{- $style := resources.Get "sass/style.scss" | css.Sass $options | fingerprint }}
+  <link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
+
+  {{ partial "jsonld.html" . }}
 </head>

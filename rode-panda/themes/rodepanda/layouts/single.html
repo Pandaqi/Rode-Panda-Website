@@ -1,101 +1,20 @@
 {{ define "main" }}
-	
-	{{ $official_url := .Params.official }}
-	{{ $devlog_url := .Params.devlog }}
-	{{ $source_url := .Params.source }}
-	{{ $layout_dir := or .Params.layoutDir "vertical" }}
+{{- $hero := partial "func/hero.html" . -}}
+<article class="single">
+    <header class="article-head container container--narrow">
+        <h1 class="article-title">{{ .Title }}</h1>
+        {{- with .Params.blurb }}<p class="article-lead">{{ . }}</p>{{ end }}
+        {{- if not .Params.hideMetadata }}{{ partial "meta.html" . }}{{ end }}
+    </header>
 
-	<article class="content-container layout-{{ $layout_dir }}">
-		{{ $img_url := partial "func/get-image-url" (dict "context" . "type" "header") }}
-		{{ if $img_url }}
-			<section class="post-header">
-				{{ partial "show-image.html" (dict "context" . "img_url" $img_url) }}
-			</section>
-		{{ end }}
+    <figure class="article-hero">
+        {{ partial "img.html" (dict "res" $hero "alt" .Title "class" "article-hero__img" "sizes" "(max-width: 900px) 100vw, 900px" "widths" (slice 1200) "loading" "eager") }}
+    </figure>
 
-	    <div class="markdown-content-block">
-	    	<section>
-				{{ if $official_url }}
-					<a href="{{ $official_url }}" class="header-link"><h1>{{ .Title }}</h1></a>
-				{{ else }}
-					<h1>{{ .Title }}</h1>
-				{{ end }}
-
-				{{ if not .Params.hideUrl }}
-					{{ if $official_url }}
-						<div class="official-url large-version">
-							<span>{{ i18n "official-page" }}: </span><a href="{{ $official_url }}" title='{{ i18n "official-page-explanation" }}'>{{ $official_url }}</a>
-						</div>
-						<div class="official-url small-version">
-							<a href="{{ $official_url }}" title='{{ i18n "official-page-explanation" }}'>{{ i18n "official-page-explanation" | humanize }}</a>
-						</div>
-					{{ end }}
-
-					{{ if $devlog_url }}
-						<div class="official-url large-version">
-							<span>{{ i18n "devlog-page" }}: </span><a href="{{ $devlog_url }}" title='{{ i18n "devlog-page-explanation" }}'>{{ $devlog_url }}</a>
-						</div>
-						<div class="official-url small-version">
-							<a href="{{ $devlog_url }}" title='{{ i18n "devlog-page-explanation" }}'>{{ i18n "devlog-page-explanation" | humanize }}</a>
-						</div>
-					{{ end }}
-
-					{{ if $source_url }}
-						<div class="official-url large-version">
-							<span>{{ i18n "source-page" }}: </span><a href="{{ $source_url }}" title='{{ i18n "source-page-explanation" }}'>{{ $source_url }}</a>
-						</div>
-						<div class="official-url small-version">
-							<a href="{{ $source_url }}" title='{{ i18n "source-page-explanation" }}'>{{ i18n "source-page-explanation" | humanize }}</a>
-						</div>
-					{{ end }}
-			   	{{ end }}
-				
-				{{ .Content }}
-			</section>
-
-			{{ if not .Params.hideMetadata }}
-				<section class="metadata">
-					<time class="metadata-text date">
-						{{ .Date.Format "January 2, 2006" }}
-					</time>
-
-					{{ if .Params.ongoing }}
-						<span class="metadata-text ongoing-project">{{ i18n "ongoing" }}</span>
-					{{ end }}
-
-					{{ $type := "professional" }}
-					{{ if .Params.type }}
-						{{ $type = .Params.type }}
-					{{ end }}
-					<span class="metadata-text intended-type">{{ i18n $type }}</span>
-
-					{{ if .Params.unfinished }}
-						<span class="metadata-text status">{{ i18n "unfinished" }}</span>
-					{{ end }}
-
-					{{ $assignment := "own-project" }}
-					{{ if .Params.assignment }}
-						{{ $assignment = "assignment" }}
-					{{ end }}
-
-					<span class="metadata-text assignment">{{ i18n $assignment }}</span>
-
-					{{ range $index, $item := .Params.categories }}
-						<a class="taxonomy-item" title="{{ $item }}" href={{ printf "/categories/%s" $item | relLangURL }}>
-							<span class="metadata-icon icon-{{ $item }}"></span>
-						</a>
-					{{ end }} 
-
-					{{ range $index, $item := .Params.tags }}
-						<a class="taxonomy-item" title="{{ $item }}" href={{ printf "/tags/%s" $item | relLangURL }}>
-							<span class="metadata-icon icon-{{ $item }}"></span>
-						</a>
-					{{ end }} 
-				</div>
-			</section>
-		{{ end }}
-
-		<div class="horizontal-filler"></div>
-	</article>
-
+    <div class="container container--narrow">
+        <div class="prose">{{ .Content }}</div>
+        {{ partial "project-links.html" . }}
+        {{ partial "cta.html" . }}
+    </div>
+</article>
 {{ end }}

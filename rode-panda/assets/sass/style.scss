@@ -1,10 +1,4 @@
-@use "modules/official-url";
-@use "modules/breadcrumbs";
-@use "modules/header";
-@use "modules/footer";
-@use "modules/links-and-buttons";
-@use "modules/grid";
-@use "modules/pagination";
-@use "modules/single-layouts";
-@use "modules/metadata";
-@use "modules/colorschemes";
+@use "tokens";
+@use "base";
+@use "components";
+@use "utilities";

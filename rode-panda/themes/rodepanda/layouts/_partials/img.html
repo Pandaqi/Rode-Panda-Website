@@ -1,0 +1,24 @@
+{{- $res := .res -}}
+{{- $alt := .alt | default "" -}}
+{{- $class := .class | default "" -}}
+{{- $sizes := .sizes | default "100vw" -}}
+{{- $loading := .loading | default "lazy" -}}
+{{- $widths := .widths | default (slice 480) -}}
+{{- $srcset := slice -}}
+{{- $base := $res -}}
+{{- range $widths -}}
+  {{- $w := int . -}}
+  {{- if lt $w $res.Width -}}
+    {{- $r := $res.Resize (printf "%dx webp q80" $w) -}}
+    {{- $srcset = $srcset | append (printf "%s %dw" $r.RelPermalink $r.Width) -}}
+    {{- $base = $r -}}
+  {{- end -}}
+{{- end -}}
+<img src="{{ $base.RelPermalink }}"
+  {{- with $srcset }} srcset="{{ delimit . ", " }}"{{ end }}
+  sizes="{{ $sizes }}"
+  width="{{ $base.Width }}" height="{{ $base.Height }}"
+  alt="{{ $alt }}"
+  {{- with $class }} class="{{ . }}"{{ end }}
+  loading="{{ $loading }}" decoding="async"
+  {{- if eq $loading "eager" }} fetchpriority="high"{{ end }}>

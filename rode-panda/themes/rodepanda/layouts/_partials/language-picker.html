@@ -1,21 +1,12 @@
-<h3>{{ i18n "language-picker" }} </h3>
-
-{{ if hugo.IsMultilingual }}
-    <nav class="language-switcher">
-        {{ $siteLanguages := .Site.Languages }}
-        {{ $pageLang := .Page.Lang }}
-        {{ range .Page.AllTranslations }}
-            {{ $translation := . }}
-            {{ range $siteLanguages }}
-                {{ if eq $translation.Lang .Lang }}
-                    {{ $selected := false }}
-                    {{ if eq $pageLang .Lang }}
-                        <span class="active-language fake-button"><em>{{ .LanguageName }}</em></span>
-                    {{ else }}
-                        <a class="fake-button" href="{{ $translation.RelPermalink }}">{{ .LanguageName }}</a>
-                    {{ end }}
-                {{ end }}
-            {{ end }}
-        {{ end }}
-    </nav>
-{{ end }}
+{{- $page := . -}}
+{{- $other := false -}}
+{{- range site.Sites -}}
+    {{- if ne .Language.Lang $page.Lang }}{{ $other = . }}{{ end -}}
+{{- end -}}
+{{- with $other -}}
+{{- $target := .Home -}}
+{{- range $page.AllTranslations -}}
+    {{- if eq .Lang $other.Language.Lang }}{{ $target = . }}{{ end -}}
+{{- end -}}
+<a class="lang-link" href="{{ $target.RelPermalink }}" hreflang="{{ $other.Language.Lang }}" lang="{{ $other.Language.Lang }}">{{ $other.Language.LanguageName }}</a>
+{{- end -}}

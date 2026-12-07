@@ -1,0 +1,6 @@
+{{- $page := . -}}
+{{- $pages := $page.Pages -}}
+{{- if $page.IsSection -}}
+  {{- $pages = $page.RegularPagesRecursive -}}
+{{- end -}}
+{{- return $page.Paginate $pages -}}

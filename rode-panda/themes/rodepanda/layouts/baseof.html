@@ -1,13 +1,14 @@
 <!DOCTYPE html>
-<html lang="{{ .Site.Language.Lang }}" xml:lang="{{ .Site.Language.Lang }}">
+<html lang="{{ site.Language.Lang }}" data-palette="{{ .Params.color | default "default" }}">
     {{- partial "head.html" . -}}
-
-    {{ $col := or .Params.color "default" }}
-    <body class="preselected-dark-color-{{ $col }}">
+    <body class="page">
+        <a class="skip-link" href="#content">{{ i18n "skip-to-content" }}</a>
         {{- partial "header.html" . -}}
-        <main id="content">
-        {{- block "main" . }}{{- end }}
+        <main id="content" class="page__main">
+            {{- block "main" . }}{{- end }}
         </main>
         {{- partial "footer.html" . -}}
+        {{- $js := resources.Get "js/main.ts" | js.Build (dict "targetPath" "js/main.js") | minify | fingerprint -}}
+        <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
     </body>
 </html>

@@ -1,0 +1,13 @@
+{{- $page := . -}}
+{{- $res := false -}}
+{{- with $page.Params.thumb -}}
+  {{- $res = partial "func/resolve-image.html" (dict "context" $page "name" .) -}}
+  {{- if not $res -}}
+    {{- $base := replaceRE `\.[^.]+$` "" . -}}
+    {{- $res = partial "func/resolve-image.html" (dict "context" $page "name" (printf "%s-favicon.*" $base)) -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $res -}}
+  {{- $res = resources.Get "img/placeholder.webp" -}}
+{{- end -}}
+{{- return $res -}}

@@ -1,30 +1,29 @@
 {{ define "main" }}
+{{ partial "hero.html" . }}
 
-<nav class="grid">
-	{{ $num_tiles := 40 }}
-	{{ $full_list := .Site.RegularPages | first $num_tiles }}
-	{{ $counter_jump_size := 5 }}
-	{{ $counter := $counter_jump_size }}
-	{{ range $full_list }}
-		{{ $temp_counter := 0 }}
-		{{ if .Params.ongoing }}
-			{{ $temp_counter = math.Round (mul $counter 0.5) }}
-		{{ else }}
-			{{ $counter = add $counter $counter_jump_size }}
-			{{ $temp_counter = $counter }}
-		{{ end }}
+{{- $pages := where site.RegularPages "Section" "!=" "info" -}}
+{{- $pages = first 42 ($pages.ByDate.Reverse) -}}
+<section class="section" id="work">
+    <div class="container container--wide">
+        <header class="section__head">
+            <h2 class="section__title">{{ .Params.workTitle | default (i18n "nav-work") }}</h2>
+            {{- with .Params.workLead }}<p class="section__lead">{{ . }}</p>{{ end }}
+        </header>
+    </div>
+    <nav class="tile-grid" aria-label="{{ i18n "nav-work" }}">
+        {{- range $i, $p := $pages }}
+            {{ partial "tile.html" (dict "page" $p "order" (add $i 1)) }}
+        {{- end }}
+    </nav>
+    <div class="container">
+        <p class="section__more"><a class="btn" href="{{ "categories" | relLangURL }}">{{ i18n "browse-all" }}</a></p>
+    </div>
+</section>
 
-		{{ .Scratch.Set "counter" $temp_counter }}
-		{{ partial "grid-summary.html" . }}
-	{{ end }}
-
-	{{ .Scratch.Set "counter" -1 }}
-	{{ partial "grid-text.html" (dict "context" . "message" "home-message-1") }}
-
-	{{ .Scratch.Set "counter" (math.Round (mul 1.0 $counter)) }}
-	{{ partial "grid-text.html" (dict "context" . "message" "home-message-2") }}
-</nav>
-
-<!-- Iets dat de metadata icoontjes uitlegt? -->
-
+{{ partial "steps.html" . }}
+<section class="section">
+    <div class="container container--narrow">
+        {{ partial "cta.html" . }}
+    </div>
+</section>
 {{ end }}
