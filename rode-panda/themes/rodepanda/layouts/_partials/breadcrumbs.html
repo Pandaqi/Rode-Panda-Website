@@ -1,22 +1,23 @@
-{{- $icon := (resources.Get "img/favicon.png").Resize "48x48 png" -}}
+{{- $icon := resources.Get "img/favicon.png" -}}
 {{- $thumb := partial "func/thumb.html" . -}}
 {{- $placeholder := resources.Get "img/placeholder.webp" -}}
 {{- $hasThumb := ne $thumb.RelPermalink $placeholder.RelPermalink -}}
-{{- if $hasThumb }}{{ $thumb = $thumb.Resize "48x48 webp" }}{{ end -}}
 <nav class="crumbs" aria-label="{{ i18n "breadcrumb" }}">
     <ol class="crumbs__list">
         <li class="crumbs__item">
-            <a class="crumbs__link crumbs__link--home" href="{{ site.Home.RelPermalink }}">
+            <a class="crumbs__link" href="{{ site.Home.RelPermalink }}">
                 <img class="crumbs__home-img" src="{{ $icon.RelPermalink }}" width="48" height="48" alt="">
                 <span class="visually-hidden">{{ i18n "home" }}</span>
             </a>
         </li>
         {{- range .Ancestors.Reverse }}
         {{- if not .IsHome }}
+        {{- $crumbIcon := lower .LinkTitle }}
+        {{- if not (in site.Params.iconSlugs $crumbIcon) }}{{ $crumbIcon = "miscellaneous" }}{{ end }}
         <li class="crumbs__item crumbs__item--mid">
             <a class="crumbs__link" href="{{ .RelPermalink }}">
-                <span class="metadata-icon icon--{{ .LinkTitle | lower }}" aria-hidden="true"></span>
-                {{ .LinkTitle }}
+                <span class="metadata-icon icon--{{ $crumbIcon }}" aria-hidden="true"></span>
+                <span class="crumbs__text">{{ .LinkTitle }}</span>
             </a>
         </li>
         {{- end }}
@@ -25,8 +26,16 @@
             <span class="crumbs__link crumbs__link--current" aria-current="page">
                 {{- if $hasThumb }}
                 <span class="crumbs__thumb"><img src="{{ $thumb.RelPermalink }}" width="48" height="48" alt=""></span>
-                {{- else }}{{ with index .Params.categories 0 }}<span class="metadata-icon icon--{{ . | lower }}" aria-hidden="true"></span>{{ end }}{{ end }}
-                {{ .LinkTitle }}
+                {{- else }}
+                {{- $crumbIcon := "" }}
+                {{- with index .Params.categories 0 }}{{ $crumbIcon = lower . }}{{ end }}
+                {{- if and (not $crumbIcon) (eq .Kind "term") }}{{ $crumbIcon = lower .Data.Term }}{{ end }}
+                {{- if not $crumbIcon }}{{ $crumbIcon = lower .Section }}{{ end }}
+                {{- if not $crumbIcon }}{{ $crumbIcon = "miscellaneous" }}{{ end }}
+                {{- if not (in site.Params.iconSlugs $crumbIcon) }}{{ $crumbIcon = "miscellaneous" }}{{ end }}
+                <span class="metadata-icon icon--{{ $crumbIcon }}" aria-hidden="true"></span>
+                {{- end }}
+                <span class="crumbs__text">{{ .LinkTitle }}</span>
             </span>
         </li>
     </ol>

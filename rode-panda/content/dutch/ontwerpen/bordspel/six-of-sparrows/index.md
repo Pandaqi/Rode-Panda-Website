@@ -3,7 +3,7 @@ title: "Six of Sparrows"
 translationKey: "six-of-sparrows"
 date: 2026-01-26
 
-thumb: six_of_sparrows.webp
+thumb: six-of-sparrows-favicon.webp
 color: 'brown'
 
 official: "https://pandaqi.com/chiptales/bet/six-of-sparrows/"

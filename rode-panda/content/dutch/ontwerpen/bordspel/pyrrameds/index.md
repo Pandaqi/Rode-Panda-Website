@@ -3,7 +3,7 @@ title: "Pyrrameds"
 translationKey: "pyrrameds"
 date: 2025-05-26
 
-thumb: pyrrameds.webp
+thumb: pyrrameds-favicon.webp
 color: "blue"
 
 official: "https://pandaqi.com/pyrrameds/"

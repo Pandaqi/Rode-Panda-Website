@@ -1,0 +1,10 @@
+# Fingerprinted CSS and JS can be cached forever.
+/css/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/js/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Fonts and theme art only change when the file does.
+/theme/*
+  Cache-Control: public, max-age=31536000, immutable

@@ -3,7 +3,7 @@ title: "SwiftSmash Saga"
 translationKey: "swiftsmash-saga"
 date: 2025-07-26
 
-thumb: swiftsmash_saga.webp
+thumb: swiftsmash-saga-favicon.webp
 color: 'green'
 
 official: "https://pandaqi.com/swiftsmash-saga/"

@@ -3,7 +3,7 @@ title: "The Domino Diaries"
 translationKey: "the-domino-diaries"
 date: 2025-06-26
 
-thumb: the_domino_diaries.webp
+thumb: the-domino-diaries-favicon.webp
 color: 'red'
 
 official: "https://pandaqi.com/the-domino-diaries/"

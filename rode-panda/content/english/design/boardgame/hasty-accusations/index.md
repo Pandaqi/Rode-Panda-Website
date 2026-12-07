@@ -3,7 +3,7 @@ title: "Hasty Accusations"
 translationKey: "hasty_accusations"
 date: 2025-01-12
 
-thumb: hasty_accusations.webp
+thumb: hasty-accusations-favicon.webp
 color: 'black'
 
 official: "https://pandaqi.com/hasty-accusations/"

@@ -1,30 +1,39 @@
-<div class="meta">
-    <time class="meta__item" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_medium" }}</time>
+{{- $type := .Params.type | default "professional" -}}
+<div class="metadata">
+    <div class="metadata__row">
+        <time class="metadata-text" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
 
-    {{- with .Params.type }}
-    <span class="meta__item">{{ i18n . | default (. | humanize) }}</span>
-    {{- end }}
+        {{- with .Params.ongoing }}<span class="metadata-text">{{ i18n "ongoing" }}</span>{{ end }}
 
-    {{- if .Params.ongoing }}<span class="meta__item">{{ i18n "ongoing" }}</span>{{ end }}
-    {{- if .Params.unfinished }}<span class="meta__item">{{ i18n "unfinished" }}</span>{{ end }}
+        <span class="metadata-text">{{ i18n $type | default ($type | humanize) }}</span>
 
-    <span class="meta__item">{{ if .Params.assignment }}{{ i18n "assignment" }}{{ else }}{{ i18n "own-project" }}{{ end }}</span>
+        {{- if .Params.unfinished }}<span class="metadata-text">{{ i18n "unfinished" }}</span>{{ end }}
 
-    {{- range .Params.categories }}
-    {{- $term := . }}
-    {{- $label := i18n $term | default ($term | humanize) }}
-    <a class="chip chip--link" href="{{ printf "/categories/%s" $term | relLangURL }}">
-        {{- if in site.Params.iconSlugs $term }}<span class="metadata-icon icon--{{ $term }}" aria-hidden="true"></span>{{ end }}
-        {{ $label }}
-    </a>
-    {{- end }}
+        <span class="metadata-text">{{ if .Params.assignment }}{{ i18n "assignment" }}{{ else }}{{ i18n "own-project" }}{{ end }}</span>
+    </div>
 
-    {{- range .Params.tags }}
-    {{- $term := . }}
-    {{- $label := i18n $term | default ($term | humanize) }}
-    <a class="chip chip--link" href="{{ printf "/tags/%s" $term | relLangURL }}">
-        {{- if in site.Params.iconSlugs $term }}<span class="metadata-icon icon--{{ $term }}" aria-hidden="true"></span>{{ end }}
-        {{ $label }}
-    </a>
+    {{- $taxonomy := union .Params.categories .Params.tags }}
+    {{- with $taxonomy }}
+    <div class="metadata__row">
+        {{- range $.Params.categories }}
+        {{- $term := . }}
+        {{- $label := i18n $term | default ($term | humanize) }}
+        {{- $icon := cond (in site.Params.iconSlugs $term) $term "miscellaneous" }}
+        <a class="metadata-taxonomy" href="{{ printf "/categories/%s" $term | relLangURL }}" title="{{ $label }}">
+            <span class="metadata-icon icon--{{ $icon }}" aria-hidden="true"></span>
+            <span class="visually-hidden">{{ $label }}</span>
+        </a>
+        {{- end }}
+
+        {{- range $.Params.tags }}
+        {{- $term := . }}
+        {{- $label := i18n $term | default ($term | humanize) }}
+        {{- $icon := cond (in site.Params.iconSlugs $term) $term "miscellaneous" }}
+        <a class="metadata-taxonomy" href="{{ printf "/tags/%s" $term | relLangURL }}" title="{{ $label }}">
+            <span class="metadata-icon icon--{{ $icon }}" aria-hidden="true"></span>
+            <span class="visually-hidden">{{ $label }}</span>
+        </a>
+        {{- end }}
+    </div>
     {{- end }}
 </div>

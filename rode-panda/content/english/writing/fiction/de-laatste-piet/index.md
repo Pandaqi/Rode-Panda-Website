@@ -3,7 +3,7 @@ title: "The Last Pete and Their Forty Fabrications"
 translationKey: "de-laatste-piet"
 date: 2024-11-05
 
-thumb: de_laatste_piet.webp
+thumb: de-laatste-piet-favicon.webp
 color: 'blue'
 resize: 1
 

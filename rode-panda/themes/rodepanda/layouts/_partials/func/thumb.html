@@ -8,6 +8,9 @@
   {{- end -}}
 {{- end -}}
 {{- if not $res -}}
+  {{- $res = partial "func/resolve-image.html" (dict "context" $page "name" "*-favicon.*") -}}
+{{- end -}}
+{{- if not $res -}}
   {{- $res = resources.Get "img/placeholder.webp" -}}
 {{- end -}}
 {{- return $res -}}

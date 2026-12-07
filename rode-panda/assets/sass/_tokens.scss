@@ -65,6 +65,21 @@ $palettes: (
   "beige": (bg: #ffe0b0, fg: #120c02, border: #d2a96a, filter: hue-rotate(10deg), bright: true),
 );
 
+// Flat colour per project type, reused by the category and tag tiles.
+$type-colors: (
+  "writing": #68b442, "music": #a737e6, "design": #4276bc, "programming": #ff3100,
+  "instrumental": #a737e6, "singer-songwriter": #a737e6, "published": #68b442, "tutorials": #68b442,
+  "stories": #68b442, "invention": #c1cf35, "collection": #cf8935, "picturebook": #2e9a83,
+  "website": #ff001e, "boardgame": #2e9a83, "videogame": #ff001e, "education": #fd00ff,
+  "theatre": #2e329a, "fiction": #68b442, "non-fiction": #68b442, "editorial": #2e329a,
+  "miscellaneous": #cf8935,
+  "schrijven": #68b442, "muziek": #a737e6, "ontwerpen": #4276bc, "programmeren": #ff3100,
+  "instrumentaal": #a737e6, "gepubliceerd": #68b442, "verhalen": #68b442, "uitvinding": #c1cf35,
+  "collectie": #cf8935, "prentenboek": #2e9a83, "bordspel": #2e9a83, "computerspel": #ff001e,
+  "onderwijs": #fd00ff, "theater": #2e329a, "fictie": #68b442, "non-fictie": #68b442,
+  "overig": #cf8935,
+);
+
 $icon-index: (
   "writing": 0, "music": 1, "design": 2, "programming": 3,
   "instrumental": 4, "singer-songwriter": 5, "published": 6, "tutorials": 7,
@@ -82,13 +97,18 @@ $icon-index: (
   --font-body: "Vollkorn", Calibri, Georgia, serif;
   --font-display: "RodePanda", Georgia, serif;
   --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
-  --lh-tight: 1.12;
-  --lh-base: 1.7;
+  --lh-tight: 1.1;
+  --lh-base: 1.35;
   --tracking-wide: 0.12em;
 
   @each $name, $value in $font-sizes {
     --fs-#{$name}: #{$value};
   }
+
+  // Interface type (RodePanda) reads lighter than bold Vollkorn at the same px.
+  --fs-ui: 1.125rem;
+  --fs-ui-sm: 1rem;
+  --fs-ui-lg: 1.25rem;
 
   // Spacing
   @each $step, $value in $spaces {
@@ -106,9 +126,17 @@ $icon-index: (
   // Motion
   --dur-fast: 0.15s;
   --dur: 0.25s;
+  --dur-slow: 0.45s;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --lift: -0.1rem;
+  --ease-bounce: cubic-bezier(0.22, 1.4, 0.36, 1);
+  --lift: -0.12rem;
   --tile-hover-scale: 1.04;
+  --tilt-1: -0.55deg;
+  --tilt-2: 0.35deg;
+  --tilt-3: -0.25deg;
+  --tilt-4: 0.5deg;
+  --pop-scale: 1.08;
+  --icon-pop-tilt: -4deg;
 
   // Focus ring
   --focus-width: 0.18rem;
@@ -123,10 +151,8 @@ $icon-index: (
   --w-menu: 14rem;
 
   // Header / breadcrumbs over artwork
-  --fs-crumb: 1rem;
+  --fs-crumb: 1.125rem;
   --c-on-image-shadow: 0 0.1rem 0.35rem rgba(0, 0, 0, 0.85);
-  --c-overlay-hover: rgba(255, 255, 255, 0.8);
-  --c-overlay-hover-fg: #120c02;
   --c-overlay-panel: rgba(24, 14, 9, 0.94);
   --c-overlay-control: rgba(0, 0, 0, 0.35);
   --menu-bar-h: 0.13rem;
@@ -137,6 +163,7 @@ $icon-index: (
   // Artwork
   --img-mask: url("/theme/grid-item-mask.webp");
   --img-icons: url("/theme/metadata-icons.webp");
+  --img-icons-large: url("/theme/metadata-icons-large.webp");
   --icon-size: 1.25rem;
 
   // Grid
@@ -145,19 +172,37 @@ $icon-index: (
   --tile-pad: 0.625rem;
   --tile-span: 1;
   --tile-rowspan: 1;
-  --tile-title-lines: 2;
+  --tile-title-size: 1rem;
+  --tile-tax-icon: 1.35rem;
+  --tile-type-icon: 3rem;
   --tile-scrim: linear-gradient(rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0) 62%);
   --tile-text-shadow: 0 0 0.25rem rgba(0, 0, 0, 0.9);
   --icon-shadow: drop-shadow(0 0 0.1rem rgba(0, 0, 0, 0.55));
+
+  // Metadata under a project
+  --metadata-icon-size: 2rem;
+  --metadata-icon-scale: 1.35;
+
+  // Prose
+  --drop-cap-size: 3.4em;
+  --drop-cap-line: 0.78;
+
+  // Project links
+  --w-project-link: 12rem;
 
   // Small decorations
   --dot: 0.55rem;
   --dot-sm: 0.4rem;
   --dot-halo: 0.18rem;
-  --c-online: #7ed07e;
-  --c-online-halo: rgba(126, 208, 126, 0.22);
+  --c-status-available: #7ed07e;
+  --c-status-available-halo: rgba(126, 208, 126, 0.22);
+  --c-status-busy: #e8c34a;
+  --c-status-busy-halo: rgba(232, 195, 74, 0.22);
+  --c-status-unavailable: #e06a5a;
+  --c-status-unavailable-halo: rgba(224, 106, 90, 0.22);
 
   // Constant accents (used across every palette)
+  --c-accent: #deb256;
   --c-cta-bg: #ffe4d9;
   --c-cta-fg: #3a1f10;
   --c-on-image: #ffffff;
@@ -166,7 +211,7 @@ $icon-index: (
 
   // Swatches for transparent thumbnails
   --swatch-espresso: #2f1604;
-  --swatch-gold: #deb256;
+  --swatch-gold: var(--c-accent);
   --swatch-paper: #fefefe;
   --swatch-peach: #ffaa88;
   --swatch-green: #68963f;

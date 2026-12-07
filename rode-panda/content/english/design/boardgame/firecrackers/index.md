@@ -3,7 +3,7 @@ title: "Firecrackers"
 translationKey: "firecrackers"
 date: 2024-12-12
 
-thumb: firecrackers.webp
+thumb: firecrackers-favicon.webp
 color: 'red'
 
 official: "https://pandaqi.com/firecrackers/"

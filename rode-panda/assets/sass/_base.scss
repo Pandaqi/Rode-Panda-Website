@@ -71,6 +71,8 @@ h6 {
   font-family: var(--font-display);
   font-weight: 500;
   line-height: var(--lh-tight);
+  overflow-wrap: break-word;
+  text-wrap: balance;
 }
 
 p,
@@ -123,11 +125,31 @@ button {
 
   .tile,
   .btn,
-  .link {
+  .link,
+  .crumbs__link,
+  .menu__link,
+  .step,
+  .metadata-taxonomy {
     transition: none;
   }
 
-  .tile:hover {
+  .tile,
+  .tile:hover,
+  .btn:hover,
+  .btn:active,
+  .crumbs__link:hover,
+  .menu__link:hover,
+  .step,
+  .step:hover,
+  .metadata-taxonomy:hover {
     transform: none;
+    filter: none;
+  }
+
+  .menu__panel,
+  .hero,
+  .article-head,
+  .dot {
+    animation: none;
   }
 }

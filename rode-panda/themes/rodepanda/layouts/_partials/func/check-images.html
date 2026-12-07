@@ -1,0 +1,29 @@
+{{- $page := . -}}
+{{- $placeholderThumb := resources.Get "img/placeholder.webp" -}}
+{{- $placeholderHero := resources.Get "img/placeholder-header.webp" -}}
+{{- $thumb := partial "func/thumb.html" $page -}}
+{{- $hero := partial "func/hero.html" $page -}}
+
+{{- range $page.Resources -}}
+  {{- if and (eq .ResourceType "image") (ne .MediaType.SubType "svg") -}}
+    {{- if or (gt .Width 1600) (gt .Height 1800) -}}
+      {{- errorf "IMAGE GUARD: %s on %s is %dx%d. Maximum is 1600x1800." .Name $page.RelPermalink .Width .Height -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if eq $thumb.RelPermalink $placeholderThumb.RelPermalink -}}
+  {{- errorf "IMAGE GUARD: %s has no thumb or favicon." $page.RelPermalink -}}
+{{- end -}}
+
+{{- if eq $hero.RelPermalink $placeholderHero.RelPermalink -}}
+  {{- errorf "IMAGE GUARD: %s has no banner." $page.RelPermalink -}}
+{{- end -}}
+
+{{- if gt (math.Abs (sub $thumb.Width $thumb.Height)) 2 -}}
+  {{- errorf "IMAGE GUARD: %s thumb must be square, found %dx%d." $page.RelPermalink $thumb.Width $thumb.Height -}}
+{{- end -}}
+
+{{- if lt $thumb.Width 128 -}}
+  {{- errorf "IMAGE GUARD: %s thumb is %dpx wide. Minimum is 128." $page.RelPermalink $thumb.Width -}}
+{{- end -}}

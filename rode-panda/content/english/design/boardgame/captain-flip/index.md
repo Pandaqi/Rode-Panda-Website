@@ -3,7 +3,7 @@ title: "Captain Flip"
 translationKey: "captain-flip"
 date: 2025-02-26
 
-thumb: captain_flip.webp
+thumb: captain-flip-favicon.webp
 color: 'blue'
 
 official: "https://pandaqi.com/captain-flip/"

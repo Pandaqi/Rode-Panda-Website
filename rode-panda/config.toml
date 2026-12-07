@@ -1,6 +1,7 @@
 baseURL                         = "https://portfolio.tiamopastoor.com/"
 title                           = "Rode Panda | Portfolio"
 theme                           = "rodepanda"
+resourceDir                     = "tmp/hugo"
 
 defaultContentLanguage         = "en"
 defaultContentLanguageInSubdir = true
@@ -42,6 +43,8 @@ summaryLength                  = 24
   brand        = "Rode Panda"
   author       = "Tiamo Pastoor"
   email        = "harmonize@tiamopastoor.com"
+  # "available", "busy" or "unavailable"
+  availability = "available"
   country      = "Netherlands"
   countryCode  = "NL"
   themeColor   = "#492c1d"
@@ -53,6 +56,15 @@ summaryLength                  = 24
     "https://pandaqi.com/tutorials",
     "https://music.tiamopastoor.com",
     "https://thewaywardmelody.com"
+  ]
+  iconSlugs = [
+    "writing", "music", "design", "programming", "instrumental", "singer-songwriter",
+    "published", "tutorials", "stories", "invention", "collection", "picturebook",
+    "website", "boardgame", "videogame", "education", "theatre", "fiction",
+    "non-fiction", "editorial", "miscellaneous",
+    "schrijven", "muziek", "ontwerpen", "programmeren", "instrumentaal", "gepubliceerd",
+    "verhalen", "uitvinding", "collectie", "prentenboek", "bordspel", "computerspel",
+    "onderwijs", "theater", "fictie", "non-fictie", "overig"
   ]
 
   [[params.websites]]
@@ -75,12 +87,3 @@ summaryLength                  = 24
     name = "El Troubadour"
     label = "Music"
     url = "https://music.tiamopastoor.com"
-  iconSlugs = [
-    "writing", "music", "design", "programming", "instrumental", "singer-songwriter",
-    "published", "tutorials", "stories", "invention", "collection", "picturebook",
-    "website", "boardgame", "videogame", "education", "theatre", "fiction",
-    "non-fiction", "editorial", "miscellaneous",
-    "schrijven", "muziek", "ontwerpen", "programmeren", "instrumentaal", "gepubliceerd",
-    "verhalen", "uitvinding", "collectie", "prentenboek", "bordspel", "computerspel",
-    "onderwijs", "theater", "fictie", "non-fictie", "overig"
-  ]

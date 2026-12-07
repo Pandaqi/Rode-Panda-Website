@@ -5,7 +5,7 @@ translationKey: "safarilly"
 
 date: 2025-01-09
 
-thumb: brand_safarilly.webp
+thumb: brand-safarilly-favicon.webp
 color: 'orange'
 resize: 1
 

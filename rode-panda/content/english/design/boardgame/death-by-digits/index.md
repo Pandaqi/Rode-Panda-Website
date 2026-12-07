@@ -3,7 +3,7 @@ title: "Death by Digits"
 translationKey: "death-by-digits"
 date: 2025-12-26
 
-thumb: death_by_digits.webp
+thumb: death-by-digits-favicon.webp
 color: 'black'
 
 official: "https://pandaqi.com/death-by-digits/"

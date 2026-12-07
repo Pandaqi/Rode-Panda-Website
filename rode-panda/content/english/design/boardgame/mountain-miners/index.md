@@ -3,7 +3,7 @@ title: "Mountain Miners"
 translationKey: "mountain-miners"
 date: 2024-11-12
 
-thumb: mountain_miners.webp
+thumb: mountain-miners-favicon.webp
 color: 'black'
 
 official: "https://pandaqi.com/mountain-miners/"

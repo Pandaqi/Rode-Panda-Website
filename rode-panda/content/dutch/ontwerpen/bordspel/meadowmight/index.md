@@ -3,7 +3,7 @@ title: "Meadowmight"
 translationKey: "meadowmight"
 date: 2024-05-26
 
-thumb: meadowmight.webp
+thumb: meadowmight-favicon.webp
 color: 'green'
 
 official: "https://pandaqi.com/meadowmight"

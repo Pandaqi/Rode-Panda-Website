@@ -3,7 +3,7 @@ title: "The Game of Happiness"
 translationKey: "the-game-of-happiness"
 date: 2024-12-26
 
-thumb: the_game_of_happiness.webp
+thumb: the-game-of-happiness-favicon.webp
 color: 'pink'
 
 official: "https://pandaqi.com/the-game-of-happiness/"

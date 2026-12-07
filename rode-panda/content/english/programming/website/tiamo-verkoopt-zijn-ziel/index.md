@@ -4,7 +4,7 @@ translationKey: "tiamoverkooptzijnziel"
 
 date: 2025-01-09
 
-thumb: tvzz.webp
+thumb: tvzz-favicon.webp
 color: 'red'
 resize: 1
 

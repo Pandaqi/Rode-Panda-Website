@@ -3,7 +3,7 @@ title: "Easter Eggventures"
 translationKey: "easter-eggventures"
 date: 2025-03-26
 
-thumb: easter_eggventures.webp
+thumb: easter-eggventures-favicon.webp
 color: 'pink'
 
 official: "https://pandaqi.com/easter-eggventures/"

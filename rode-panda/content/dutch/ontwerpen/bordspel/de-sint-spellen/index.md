@@ -3,7 +3,7 @@ title: "De Sint Spellen"
 translationKey: "de-sint-spellen"
 date: 2025-10-26
 
-thumb: amerigos_dakenpad.webp
+thumb: amerigos-dakenpad-favicon.webp
 color: 'red'
 
 official: "https://pandaqi.com/naivigation/wind-up-at/amerigos-dakenpad/"

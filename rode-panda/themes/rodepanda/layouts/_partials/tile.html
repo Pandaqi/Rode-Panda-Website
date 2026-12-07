@@ -5,19 +5,35 @@
 {{- $mask := add 1 (mod (len $p.RelPermalink) 4) -}}
 {{- $thumb := false -}}
 {{- with $p.Params.thumb -}}{{- $thumb = partial "func/thumb.html" $p -}}{{- end -}}
-{{- $size := cond (le $resize 1) 120 (mul 120 $resize) -}}
-{{- $widths := slice 240 -}}
-{{- if gt $resize 1 }}{{ $widths = slice 240 720 }}{{ end -}}
-<a class="tile tile--{{ $resize }} tile--palette-{{ $col }} tile--mask-{{ $mask }} order-{{ $order }}{{ with $p.Params.swatch }} tile--swatch-{{ . }}{{ end }}{{ if not $thumb }} tile--blank{{ end }}"
+{{- $typeSlug := "" -}}
+{{- if eq $p.Kind "term" -}}
+  {{- $typeSlug = lower $p.Data.Term -}}
+  {{- if not (in site.Params.iconSlugs $typeSlug) }}{{ $typeSlug = "miscellaneous" }}{{ end -}}
+{{- end -}}
+<a class="tile tile--{{ $resize }} tile--palette-{{ $col }} tile--mask-{{ $mask }} order-{{ $order }}{{ with $p.Params.swatch }} tile--swatch-{{ . }}{{ end }}{{ if not $thumb }} tile--blank{{ end }}{{ with $typeSlug }} tile--type tile--type-{{ . }}{{ end }}"
    href="{{ $p.RelPermalink }}">
     {{- with $thumb }}
     <span class="tile__bg" aria-hidden="true"></span>
     <span class="tile__media">
-        {{ partial "img.html" (dict "res" . "alt" "" "class" "tile__img" "sizes" (printf "(max-width: 400px) 80px, %dpx" $size) "widths" $widths) }}
+        {{ partial "img.html" (dict "res" . "alt" "" "class" "tile__img") }}
     </span>
     {{- end }}
+    {{- with $typeSlug }}
     <span class="tile__meta">
+        <span class="metadata-icon tile__type-icon icon--{{ . }}" aria-hidden="true"></span>
         <span class="tile__title">{{ $p.Title }}</span>
-        {{- if eq $p.Kind "page" }}{{ with $p.Section }}<span class="tile__section">{{ . | humanize }}</span>{{ end }}{{ end }}
     </span>
+    {{- else }}
+    <span class="tile__meta">
+        <span class="tile__label">
+            <span class="tile__title">{{ $p.Title }}</span>
+            {{- if eq $p.Kind "page" }}{{ with $p.Section }}<span class="tile__section">({{ . }})</span>{{ end }}{{ end }}
+        </span>
+        {{- with $p }}{{ $taxonomy := union .Params.categories .Params.tags }}{{ with $taxonomy }}
+        <span class="tile__tax" aria-hidden="true">
+            {{- range first 3 . }}<span class="metadata-icon icon--{{ . }}"></span>{{ end }}
+        </span>
+        {{- end }}{{ end }}
+    </span>
+    {{- end }}
 </a>

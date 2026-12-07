@@ -15,7 +15,7 @@
   {{- $label = i18n .Data.Plural | default .Title | humanize -}}
 {{- end -}}
 {{- if gt $pageNumber 1 -}}
-  {{- $label = printf "%s — %s %d" $label (i18n "page") $pageNumber -}}
+  {{- $label = printf "%s · %s %d" $label (i18n "page") $pageNumber -}}
 {{- end -}}
 {{- $title := $label -}}
 {{- if not .IsHome -}}{{- $title = printf "%s · %s" $label $siteTitle -}}{{- end -}}
@@ -31,22 +31,18 @@
 {{- if lt $og.Width 600 -}}
   {{- $og = resources.Get "img/banner-home.webp" -}}
 {{- end -}}
-{{- $og = partial "func/ogimage.html" $og -}}
 
-{{- $favicon := partial "func/favicon.html" . -}}
-{{- $fav180 := (resources.Get "img/favicon.png").Resize "180x180 png" -}}
-{{- $fav192 := (resources.Get "img/favicon.png").Resize "192x192 png" -}}
+{{- $favicon := resources.Get "img/favicon.png" -}}
 
 {{- $manifest := dict
-  "name" (printf "%s — %s" $siteTitle site.Params.author)
+  "name" (printf "%s · %s" $siteTitle site.Params.author)
   "short_name" site.Params.brand
   "start_url" site.Home.RelPermalink
   "display" "standalone"
   "background_color" site.Params.themeColor
   "theme_color" site.Params.themeColor
   "icons" (slice
-    (dict "src" $fav192.RelPermalink "sizes" "192x192" "type" "image/png")
-    (dict "src" $favicon.RelPermalink "sizes" "32x32" "type" "image/png")
+    (dict "src" $favicon.RelPermalink "sizes" "256x256" "type" "image/png")
   )
 -}}
 {{- $manifestRes := resources.FromString "site.webmanifest" ($manifest | jsonify) | fingerprint -}}
@@ -109,9 +105,8 @@
 
   <meta name="theme-color" content="{{ site.Params.themeColor }}">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
-  <link rel="icon" type="image/png" sizes="32x32" href="{{ $favicon.RelPermalink }}">
-  <link rel="icon" type="image/png" sizes="192x192" href="{{ $fav192.RelPermalink }}">
-  <link rel="apple-touch-icon" sizes="180x180" href="{{ $fav180.RelPermalink }}">
+  <link rel="icon" type="image/png" sizes="256x256" href="{{ $favicon.RelPermalink }}">
+  <link rel="apple-touch-icon" href="{{ $favicon.RelPermalink }}">
   <link rel="manifest" href="{{ $manifestRes.RelPermalink }}">
 
   {{- /* Above-the-fold banner: the LCP element on every page. */}}

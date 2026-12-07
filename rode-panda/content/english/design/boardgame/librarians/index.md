@@ -3,7 +3,7 @@ title: "Librarians"
 translationKey: "librarians"
 date: 2025-01-12
 
-thumb: librarians.webp
+thumb: librarians-favicon.webp
 color: 'purple'
 
 official: "https://pandaqi.com/librarians/"

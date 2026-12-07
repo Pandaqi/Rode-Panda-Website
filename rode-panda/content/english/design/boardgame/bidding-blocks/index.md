@@ -3,7 +3,7 @@ title: "Bidding Blocks"
 translationKey: "bidding-blocks"
 date: 2026-01-26
 
-thumb: bidding_blocks.webp
+thumb: bidding-blocks-favicon.webp
 color: 'brown'
 
 official: "https://pandaqi.com/bidding-blocks/"

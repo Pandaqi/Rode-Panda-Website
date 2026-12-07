@@ -1,12 +1,13 @@
 {{- $page := . -}}
-{{- $thumb := $page.Params.thumb -}}
-{{- $res := false -}}
-{{- if $thumb -}}
-  {{- $base := replaceRE `\.[^.]+$` "" $thumb -}}
-  {{- $candidates := slice (printf "%s-namelogo.*" $base) (printf "%s-header.*" $base) $thumb -}}
-  {{- range $candidates -}}
-    {{- if not $res -}}
-      {{- $res = partial "func/resolve-image.html" (dict "context" $page "name" .) -}}
+{{- $res := partial "func/resolve-image.html" (dict "context" $page "name" "*-header.*") -}}
+{{- if not $res -}}
+  {{- with $page.Params.thumb -}}
+    {{- $base := replaceRE `\.[^.]+$` "" . -}}
+    {{- $candidates := slice (printf "%s-namelogo.*" $base) (printf "%s-header.*" $base) . -}}
+    {{- range $candidates -}}
+      {{- if not $res -}}
+        {{- $res = partial "func/resolve-image.html" (dict "context" $page "name" .) -}}
+      {{- end -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}

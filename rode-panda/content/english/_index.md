@@ -1,8 +1,8 @@
 ---
-title: "Playful design, built to be finished"
-description: "Rode Panda is Tiamo Pastoor, a freelance artist in the Netherlands: board games, websites, videogames, books, illustration and music."
-kicker: "Freelance artist & maker · Netherlands"
-lead: "I design board games, build websites and videogames, write books, and compose music. One maker for projects that need more than one skill — from first sketch to something you can actually hold, play, or ship."
+title: "Games, books, websites and music"
+description: "Portfolio of Rode Panda (Tiamo Pastoor), freelance artist and maker in the Netherlands. Board games, websites, videogames, books, illustration and music."
+kicker: "Freelance artist & maker in the Netherlands"
+lead: "I'm Tiamo Pastoor, also known as Rode Panda. I design board games, build websites and videogames, write books, and compose music. Most projects need more than one skill, so I do them myself, from the first sketch to something you can play or read."
 services:
   - "Board game design"
   - "Web design & development"
@@ -13,6 +13,6 @@ proof:
   - "200+ board games designed"
   - "Websites, books, games & music"
   - "Based in the Netherlands"
-workTitle: "Selected work"
-workLead: "A cross-section of what I make: games, sites, stories and songs. Every project links to its official page, with downloads, updates and the full story."
+workTitle: "Recent work"
+workLead: "A mix of what I make: games, sites, stories and songs. Every project links to its own page with downloads, updates and the whole story."
 ---

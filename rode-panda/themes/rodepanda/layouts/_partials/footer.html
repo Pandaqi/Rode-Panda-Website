@@ -5,6 +5,8 @@
 {{- range first 30 $pages -}}
     {{- $random = $random | append .RelPermalink -}}
 {{- end -}}
+{{- $availability := site.Params.availability | default "available" -}}
+{{- if not (in (slice "available" "busy" "unavailable") $availability) }}{{ $availability = "available" }}{{ end -}}
 {{- $footerBanner := resources.Get "img/banner-footer.webp" -}}
 {{- $footerBannerMobile := resources.Get "img/banner-footer-mobile.webp" -}}
 <footer class="site-footer" id="footer">
@@ -12,7 +14,7 @@
         <div class="site-footer__brand">
             <a class="site-footer__name" href="{{ site.Home.RelPermalink }}">{{ site.Params.brand }}</a>
             <p class="site-footer__text">{{ i18n "footer-blurb" }}</p>
-            <p class="site-footer__status"><span class="dot" aria-hidden="true"></span>{{ i18n "available" }}</p>
+            <p class="site-footer__status site-footer__status--{{ $availability }}"><span class="dot" aria-hidden="true"></span>{{ i18n (printf "availability-%s" $availability) }}</p>
             <a class="btn btn--primary" href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>
         </div>
 

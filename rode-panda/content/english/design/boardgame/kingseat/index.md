@@ -3,7 +3,7 @@ title: "Kingseat"
 translationKey: "kingseat"
 date: 2023-12-20
 
-thumb: kingseat.webp
+thumb: kingseat-favicon.webp
 color: 'purple'
 
 official: "https://pandaqi.com/throneless-games/conquer/kingseat/"

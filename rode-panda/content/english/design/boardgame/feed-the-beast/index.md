@@ -3,7 +3,7 @@ title: "Feed the Beast"
 translationKey: "feed_the_beast"
 date: 2025-08-26
 
-thumb: feed_the_beast.webp
+thumb: feed-the-beast-favicon.webp
 color: 'brown'
 
 official: "https://pandaqi.com/feed-the-beast/"

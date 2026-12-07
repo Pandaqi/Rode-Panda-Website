@@ -3,7 +3,7 @@ title: "Hold my Bear"
 translationKey: "hold_my_bear"
 date: 2024-06-25
 
-thumb: hold_my_bear.webp
+thumb: hold-my-bear-favicon.webp
 color: 'brown'
 
 official: "https://pandaqi.com/hold-my-bear"

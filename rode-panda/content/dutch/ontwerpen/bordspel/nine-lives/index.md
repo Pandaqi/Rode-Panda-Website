@@ -3,7 +3,7 @@ title: "Nine Lives"
 translationKey: "nine_lives"
 date: 2024-08-25
 
-thumb: nine_lives.webp
+thumb: nine-lives-favicon.webp
 color: 'red'
 
 official: "https://pandaqi.com/the-outnumbered-series/count-to/nine-lives"

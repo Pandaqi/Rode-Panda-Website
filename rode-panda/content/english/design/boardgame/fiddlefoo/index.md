@@ -3,7 +3,7 @@ title: "Fiddlefoo"
 translationKey: "fiddlefoo"
 date: 2025-12-26
 
-thumb: fiddlefoo.webp
+thumb: fiddlefoo-favicon.webp
 color: 'yellow'
 
 official: "https://pandaqi.com/fiddlefoo/"

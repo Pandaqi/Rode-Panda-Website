@@ -3,7 +3,7 @@ title: "Throneless Games"
 translationKey: "throneless-games"
 date: 2024-11-11
 
-thumb: throneless_games.webp
+thumb: throneless-games-favicon.webp
 color: 'black'
 
 official: "https://pandaqi.com/throneless-games/"

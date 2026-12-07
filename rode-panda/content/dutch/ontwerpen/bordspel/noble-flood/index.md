@@ -3,7 +3,7 @@ title: "Noble Flood"
 translationKey: "noble-flood"
 date: 2025-05-26
 
-thumb: noble_flood.webp
+thumb: noble-flood-favicon.webp
 color: "pink"
 
 official: "https://pandaqi.com/chiptales/bet/noble-flood/"

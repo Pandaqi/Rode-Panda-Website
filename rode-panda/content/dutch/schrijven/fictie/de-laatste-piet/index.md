@@ -3,7 +3,7 @@ title: "De laatste piet en diens veertig versintsels"
 translationKey: "de-laatste-piet"
 date: 2024-11-05
 
-thumb: de_laatste_piet.webp
+thumb: de-laatste-piet-favicon.webp
 color: 'blue'
 resize: 2
 

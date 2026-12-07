@@ -3,7 +3,7 @@ title: "Nine Lives: Tricksy Kittens"
 translationKey: "nine_lives_tricksy_kittens"
 date: 2024-09-11
 
-thumb: nine_lives_tricksy_kittens.webp
+thumb: nine-lives-tricksy-kittens-favicon.webp
 color: 'red'
 
 official: "https://pandaqi.com/the-outnumbered-series/count-to/nine-lives-tricksy-kittens"

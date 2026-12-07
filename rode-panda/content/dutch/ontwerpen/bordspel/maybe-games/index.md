@@ -3,7 +3,7 @@ title: "Maybe Games"
 translationKey: "maybe-games"
 date: 2025-04-26
 
-thumb: maybe_games.webp
+thumb: maybe-games-favicon.webp
 color: 'green'
 
 official: "https://pandaqi.com/maybe-games/"

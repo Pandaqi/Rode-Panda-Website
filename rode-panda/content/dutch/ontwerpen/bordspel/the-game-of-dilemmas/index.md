@@ -3,7 +3,7 @@ title: "The Game of Dilemmas"
 translationKey: "the-game-of-dilemmas"
 date: 2024-12-26
 
-thumb: the_game_of_dilemmas.webp
+thumb: the-game-of-dilemmas-favicon.webp
 color: 'pink'
 
 official: "https://pandaqi.com/the-game-of-dilemmas/"

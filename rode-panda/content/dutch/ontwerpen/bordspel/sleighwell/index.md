@@ -3,7 +3,7 @@ title: "Sleighwell"
 translationKey: "sleighwell"
 date: 2024-12-12
 
-thumb: sleighwell.webp
+thumb: sleighwell-favicon.webp
 color: 'blue'
 
 official: "https://pandaqi.com/sleighwell/"

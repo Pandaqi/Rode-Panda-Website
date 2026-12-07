@@ -3,7 +3,7 @@ title: "Starry Skylines"
 translationKey: "starryskylines"
 date: 2020-08-22
 
-thumb: starryskylines.webp
+thumb: starry-skylines-favicon.webp
 color: 'blue'
 
 official: "https://pandaqi.com/starry-skylines"

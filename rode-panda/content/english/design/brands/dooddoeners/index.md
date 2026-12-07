@@ -5,7 +5,7 @@ translationKey: "dooddoeners"
 
 date: 2025-01-09
 
-thumb: brand_dooddoeners.webp
+thumb: brand-dooddoeners-favicon.webp
 color: 'black'
 resize: 1
 

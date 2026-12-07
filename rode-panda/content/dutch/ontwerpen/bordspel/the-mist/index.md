@@ -3,7 +3,7 @@ title: "The Mist"
 translationKey: "the_mist"
 date: 2025-01-26
 
-thumb: the_mist.webp
+thumb: the-mist-favicon.webp
 color: 'green'
 
 official: "https://pandaqi.com/the-mist/"

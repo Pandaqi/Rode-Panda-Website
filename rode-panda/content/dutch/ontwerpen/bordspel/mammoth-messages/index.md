@@ -3,7 +3,7 @@ title: "Mammoth Messages"
 translationKey: "mammoth-messages"
 date: 2024-03-26
 
-thumb: mammoth_messages.webp
+thumb: mammoth-messages-favicon.webp
 color: 'brown'
 
 official: "https://pandaqi.com/mammoth-messages/"

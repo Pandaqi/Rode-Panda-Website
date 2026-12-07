@@ -3,7 +3,7 @@ title: "Mapped Out"
 translationKey: "mapped-out"
 date: 2026-01-26
 
-thumb: mapped_out.webp
+thumb: mapped-out-favicon.webp
 color: 'brown'
 
 official: "https://pandaqi.com/mapped-out/"

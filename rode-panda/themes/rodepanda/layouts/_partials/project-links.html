@@ -6,7 +6,7 @@
 {{- with $links }}
 <nav class="project-links" aria-label="{{ i18n "project-links" }}">
     {{- range . }}
-    <a class="btn{{ if .primary }} btn--primary{{ end }}" href="{{ .url }}" rel="noopener">
+    <a class="btn project-links__btn{{ if .primary }} btn--primary{{ end }}" href="{{ .url }}" rel="noopener">
         {{ .label }}<span class="btn__ext" aria-hidden="true">↗</span>
     </a>
     {{- end }}

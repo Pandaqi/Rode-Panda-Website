@@ -30,7 +30,7 @@
 	other = "Kruimelpad"
 
 [banner-home-alt]
-	other = "Geïllustreerde Rode Panda-banner: een rode panda in een boom boven het portfolio."
+	other = "Geïllustreerde Rode Panda-banner met een rode panda in een boom boven het portfolio."
 
 [banner-compact-alt]
 	other = "Decoratieve Rode Panda-banner met een tak en bladeren."
@@ -64,26 +64,32 @@
 	other = "Je krijgt een plan en een prijs"
 
 [how-2-text]
-	other = "Ik reageer met wat ik zou maken, hoe lang het duurt en wat het kost. Geen vast tarief — de offerte past bij het project."
+	other = "Ik reageer met wat ik zou maken, hoe lang het duurt en wat het kost. Geen vast tarief. De offerte past bij het project."
 
 [how-3-title]
-	other = "We bouwen het, open en bloot"
+	other = "We bouwen het samen"
 
 [how-3-text]
-	other = "Je ziet het werk groeien, met duidelijke momenten om feedback te geven. De helft vooraf, de helft als je tevreden bent."
+	other = "Je ziet het werk terwijl het gemaakt wordt en krijgt duidelijke momenten om feedback te geven. De helft vooraf, de helft als je tevreden bent."
 
 # Calls to action
 [cta-title]
 	other = "Heb je een project in gedachten?"
 
 [cta-text]
-	other = "Ik ben beschikbaar voor freelancewerk. Vertel me wat je maakt en ik vertel je hoe ik het zou aanpakken — zonder verplichting."
+	other = "Vertel me wat je maakt en ik vertel je hoe ik het zou aanpakken. Zonder verplichting."
 
 [cta-button]
-	other = "Begin het gesprek"
+	other = "Mail me"
 
-[available]
+[availability-available]
 	other = "Beschikbaar voor freelancewerk"
+
+[availability-busy]
+	other = "Beschikbaar, maar druk, dus ik kan niet direct beginnen"
+
+[availability-unavailable]
+	other = "Niet beschikbaar voor freelancewerk"
 
 # Project pages
 [visit-project]
@@ -149,7 +155,7 @@
 	other = 'Meer'
 
 [footer-blurb]
-	other = "Bordspellen, websites, computerspellen, boeken, illustratie en muziek — ontworpen en gebouwd door één maker in Nederland."
+	other = "Bordspellen, websites, computerspellen, boeken, illustratie en muziek. Allemaal ontworpen en gebouwd door één maker in Nederland."
 
 [footer-rights]
 	other = "Al het werk is van mijzelf, tenzij anders vermeld."

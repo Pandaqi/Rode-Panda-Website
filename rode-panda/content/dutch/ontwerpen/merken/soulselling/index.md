@@ -5,7 +5,7 @@ translationKey: "soulselling"
 
 date: 2025-01-09
 
-thumb: brand_soulselling.webp
+thumb: brand-soulselling-favicon.webp
 color: 'red'
 resize: 1
 

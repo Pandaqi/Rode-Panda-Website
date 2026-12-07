@@ -3,7 +3,7 @@ title: "Waterfall"
 translationKey: "waterfall"
 date: 2025-08-26
 
-thumb: waterfall.webp
+thumb: waterfall-favicon.webp
 color: 'turquoise'
 
 official: "https://pandaqi.com/waterfall/"

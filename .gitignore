@@ -1,5 +1,6 @@
 public/
 private/
-resources/_gen/
+resources/
 tmp/
 _gen/
+.hugo_build.lock

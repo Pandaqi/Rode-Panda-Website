@@ -3,7 +3,7 @@ title: "Pietenpoker"
 translationKey: "pietenpoker"
 date: 2025-12-05
 
-thumb: pietenpoker.webp
+thumb: pietenpoker-favicon.webp
 color: 'blue'
 
 official: "https://pandaqi.com/chiptales/bet/pietenpoker/"

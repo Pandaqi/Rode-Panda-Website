@@ -3,7 +3,7 @@ title: "Magnetmen"
 translationKey: "magnetmen"
 date: 2025-01-26
 
-thumb: magnetmen.webp
+thumb: magnetmen-favicon.webp
 color: 'blue'
 
 official: "https://pandaqi.com/magnetmen/"

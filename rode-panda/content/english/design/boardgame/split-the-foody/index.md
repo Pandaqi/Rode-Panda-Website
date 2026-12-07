@@ -3,7 +3,7 @@ title: "Split the Foody"
 translationKey: "split_the_foody"
 date: 2024-05-26
 
-thumb: split_the_foody.webp
+thumb: split-the-foody-favicon.webp
 color: 'brown'
 
 official: "https://pandaqi.com/split-the-foody"

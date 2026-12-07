@@ -3,7 +3,7 @@ title: "The Luck Legends"
 translationKey: "the-luck-legends"
 date: 2025-11-26
 
-thumb: the_luck_legends.webp
+thumb: the-luck-legends-favicon.webp
 color: 'brown'
 
 official: "https://pandaqi.com/the-luck-legends/"

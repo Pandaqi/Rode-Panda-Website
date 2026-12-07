@@ -3,7 +3,7 @@ title: "I Bid You Not"
 translationKey: "i-bid-you-not"
 date: 2025-02-26
 
-thumb: i_bid_you_not.webp
+thumb: i-bid-you-not-favicon.webp
 color: 'blue'
 
 official: "https://pandaqi.com/i-bid-you-not/"

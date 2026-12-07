@@ -3,7 +3,7 @@ title: "Nine Lives: Math Meows"
 translationKey: "nine_lives_math_meows"
 date: 2024-09-11
 
-thumb: nine_lives_math_meows.webp
+thumb: nine-lives-math-meows-favicon.webp
 color: 'red'
 
 official: "https://pandaqi.com/the-outnumbered-series/count-to/nine-lives-math-meows"

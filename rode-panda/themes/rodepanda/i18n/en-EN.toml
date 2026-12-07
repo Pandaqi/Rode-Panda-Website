@@ -30,7 +30,7 @@
 	other = "Breadcrumb"
 
 [banner-home-alt]
-	other = "Illustrated Rode Panda banner: a red panda in a tree above the portfolio."
+	other = "Illustrated Rode Panda banner with a red panda in a tree above the portfolio."
 
 [banner-compact-alt]
 	other = "Decorative Rode Panda banner with a branch and leaves."
@@ -64,26 +64,32 @@
 	other = "You get a plan and a price"
 
 [how-2-text]
-	other = "I reply with what I would make, how long it takes, and what it costs. No fixed rate — the quote fits the project."
+	other = "I reply with what I would make, how long it takes, and what it costs. No fixed rates. The quote fits the project."
 
 [how-3-title]
-	other = "We build it, in the open"
+	other = "We build it together"
 
 [how-3-text]
-	other = "You see the work as it grows, with clear moments to give feedback. Half up front, half when you are happy."
+	other = "You see the work while it is being made and get clear moments to give feedback. Half up front, half when you are happy."
 
 # Calls to action
 [cta-title]
 	other = "Have a project in mind?"
 
 [cta-text]
-	other = "I am available for freelance work. Tell me what you are making and I will tell you how I would approach it — no obligation."
+	other = "Tell me what you are making and I'll tell you how I'd approach it. No obligation."
 
 [cta-button]
-	other = "Start the conversation"
+	other = "Mail me"
 
-[available]
+[availability-available]
 	other = "Available for freelance work"
+
+[availability-busy]
+	other = "Available, but busy, so I can't start right away"
+
+[availability-unavailable]
+	other = "Not available for freelance work"
 
 # Project pages
 [visit-project]
@@ -149,7 +155,7 @@
 	other = 'More'
 
 [footer-blurb]
-	other = "Board games, websites, videogames, books, illustration and music — designed and built by one maker in the Netherlands."
+	other = "Board games, websites, videogames, books, illustration and music. All designed and built by one maker in the Netherlands."
 
 [footer-rights]
 	other = "All work is my own, unless stated otherwise."

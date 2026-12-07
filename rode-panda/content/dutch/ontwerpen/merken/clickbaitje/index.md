@@ -5,7 +5,7 @@ translationKey: "clickbaitje"
 
 date: 2025-01-09
 
-thumb: brand_clickbaitje.webp
+thumb: brand-clickbaitje-favicon.webp
 color: 'blue'
 resize: 1
 

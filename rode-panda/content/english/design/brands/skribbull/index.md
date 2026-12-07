@@ -5,7 +5,7 @@ translationKey: "skribbull"
 
 date: 2025-01-09
 
-thumb: brand_skribbull.webp
+thumb: brand-skribbull-favicon.webp
 color: 'black'
 resize: 1
 

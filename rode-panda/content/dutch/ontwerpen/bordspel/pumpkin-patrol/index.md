@@ -3,7 +3,7 @@ title: "Pumpkin Patrol"
 translationKey: "pumpkin_patrol"
 date: 2024-10-12
 
-thumb: pumpkin_patrol.webp
+thumb: pumpkin-patrol-favicon.webp
 color: 'purple'
 
 official: "https://pandaqi.com/pumpkin-patrol/"

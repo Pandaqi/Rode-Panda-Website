@@ -5,7 +5,7 @@ translationKey: "glashalfvol"
 
 date: 2025-01-09
 
-thumb: brand_glashalfvol.webp
+thumb: brand-glashalfvol-favicon.webp
 color: 'pink'
 resize: 1
 
