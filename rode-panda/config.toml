@@ -14,8 +14,8 @@ summaryLength                  = 24
 [languages]
   [languages.en]
     contentDir = "content/english"
-    languageCode = "en-US"
-    languageName = "English"
+    locale = "en-US"
+    label = "English"
     title = "Rode Panda | Portfolio"
     weight = 1
     [languages.en.params]
@@ -23,12 +23,21 @@ summaryLength                  = 24
 
   [languages.nl]
     contentDir = "content/dutch"
-    languageCode = "nl-NL"
-    languageName = "Nederlands"
+    locale = "nl-NL"
+    label = "Nederlands"
     title = "Rode Panda | Portfolio"
     weight = 2
     [languages.nl.params]
       tagline = "Freelance kunstenaar & maker in Nederland"
+
+[search]
+  enable = true
+
+  [[search.includes]]
+    kind = "page"
+
+  [[search.excludes]]
+    path = "/search/**"
 
 [markup]
   [markup.goldmark.renderer]

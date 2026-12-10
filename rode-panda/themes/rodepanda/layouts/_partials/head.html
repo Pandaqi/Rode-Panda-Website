@@ -1,5 +1,5 @@
 {{- $siteTitle := site.Title -}}
-{{- $langCode := site.Language.LanguageCode | default site.Language.Lang -}}
+{{- $langCode := site.Language.Locale | default site.Language.Name -}}
 
 {{- $pager := false -}}
 {{- if or .IsSection (eq .Kind "taxonomy") (eq .Kind "term") -}}
@@ -63,9 +63,9 @@
 
   {{- if eq $pageNumber 1 }}
   {{- range .AllTranslations }}
-  <link rel="alternate" hreflang="{{ .Language.LanguageCode | default .Lang }}" href="{{ .Permalink }}">
+  <link rel="alternate" hreflang="{{ .Language.Locale | default .Name }}" href="{{ .Permalink }}">
   {{- end }}
-  {{- $defaultLang := (index site.Sites 0).Language.Lang -}}
+  {{- $defaultLang := (index hugo.Sites 0).Language.Name -}}
   {{- $xdefault := . -}}
   {{- range .AllTranslations }}{{ if eq .Lang $defaultLang }}{{ $xdefault = . }}{{ end }}{{ end }}
   <link rel="alternate" hreflang="x-default" href="{{ $xdefault.Permalink }}">
@@ -82,7 +82,7 @@
   <meta property="og:url" content="{{ $canonical }}">
   <meta property="og:locale" content="{{ replace $langCode "-" "_" }}">
   {{- range .AllTranslations }}{{ if ne .Lang $.Lang }}
-  <meta property="og:locale:alternate" content="{{ replace (.Language.LanguageCode | default .Lang) "-" "_" }}">
+  <meta property="og:locale:alternate" content="{{ replace (.Language.Locale | default .Name) "-" "_" }}">
   {{- end }}{{ end }}
   <meta property="og:image" content="{{ $og.Permalink }}">
   <meta property="og:image:width" content="{{ $og.Width }}">

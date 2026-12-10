@@ -20,6 +20,39 @@
 [nav-portfolio]
 	other = "Portfolio"
 
+[nav-search]
+	other = "Zoeken"
+
+[search-title]
+	other = "Doorzoek het portfolio"
+
+[search-intro]
+	other = "Doorzoek elk project, dagboek en elke pagina op deze site."
+
+[search-placeholder]
+	other = "Typ een woord, titel of zin…"
+
+[search-submit]
+	other = "Zoeken"
+
+[search-loading]
+	other = "Zoeken…"
+
+[search-result]
+	other = "resultaat voor"
+
+[search-results]
+	other = "resultaten voor"
+
+[search-none]
+	other = "Geen resultaten gevonden. Probeer een korter of ander woord."
+
+[search-unavailable]
+	other = "Zoeken is nu niet beschikbaar."
+
+[search-more]
+	other = "Meer resultaten laden"
+
 [hire-me]
 	other = "Huur mij in"
 

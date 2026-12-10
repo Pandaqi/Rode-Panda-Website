@@ -29,6 +29,7 @@
                     <a class="menu__link" href="{{ site.Home.RelPermalink }}#work">{{ i18n "nav-work" }}</a>
                     {{- with $about }}<a class="menu__link" href="{{ .RelPermalink }}">{{ i18n "nav-about" }}</a>{{ end }}
                     {{- with $contact }}<a class="menu__link" href="{{ .RelPermalink }}">{{ i18n "nav-contact" }}</a>{{ end }}
+                    <a class="menu__link" href="{{ "search" | relLangURL }}">{{ i18n "nav-search" }}</a>
                     <a class="menu__link" href="{{ "categories" | relLangURL }}">{{ i18n "categories" }}</a>
                     <a class="menu__link" href="{{ "tags" | relLangURL }}">{{ i18n "tags" }}</a>
                     <button class="menu__link menu__link--button" type="button" id="randProjBtn">{{ i18n "random-project" }}</button>

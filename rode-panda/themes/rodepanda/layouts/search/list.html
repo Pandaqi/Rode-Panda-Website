@@ -1,0 +1,44 @@
+{{ define "main" }}
+<section class="section search-page">
+    <div class="container container--narrow">
+        <header class="section__head">
+            <h1 class="section__title">{{ .Title }}</h1>
+            {{- with .Content }}<div class="section__lead">{{ . }}</div>{{ end }}
+        </header>
+
+        {{ with site.SearchClient }}
+            {{ $client := . }}
+            {{ if not hugo.IsDevelopment }}{{ $client = $client | minify | fingerprint }}{{ end }}
+            <div data-search-page
+                data-search-client="{{ $client.RelPermalink }}"
+                data-page-size="10"
+                data-label-loading="{{ i18n "search-loading" }}"
+                data-label-result="{{ i18n "search-result" }}"
+                data-label-results="{{ i18n "search-results" }}"
+                data-label-none="{{ i18n "search-none" }}"
+                data-label-unavailable="{{ i18n "search-unavailable" }}">
+                <form class="search-form" role="search" data-search-form>
+                    <label class="visually-hidden" for="search-input">{{ i18n "search-title" }}</label>
+                    <input class="search-input" id="search-input" name="q" type="search"
+                        placeholder="{{ i18n "search-placeholder" }}" autocomplete="off" spellcheck="false"
+                        data-search-input>
+                    <button class="btn btn--primary" type="submit">{{ i18n "search-submit" }}</button>
+                </form>
+
+                <p class="search-status" role="status" aria-live="polite" data-search-status></p>
+                <ol class="search-results" data-search-results></ol>
+                <button class="btn search-more" type="button" data-search-more hidden>{{ i18n "search-more" }}</button>
+
+                <noscript>
+                    <p class="muted">{{ i18n "search-unavailable" }} <a href="{{ "categories" | relLangURL }}">{{ i18n "categories" }}</a></p>
+                </noscript>
+            </div>
+        {{ end }}
+    </div>
+</section>
+
+{{ with resources.Get "js/search.js" }}
+    {{ $js := . | js.Build (dict "minify" true "target" "es2020") | fingerprint }}
+    <script src="{{ $js.RelPermalink }}" defer></script>
+{{ end }}
+{{ end }}

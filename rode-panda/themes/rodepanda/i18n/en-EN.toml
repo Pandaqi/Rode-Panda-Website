@@ -20,6 +20,39 @@
 [nav-portfolio]
 	other = "Portfolio"
 
+[nav-search]
+	other = "Search"
+
+[search-title]
+	other = "Search the portfolio"
+
+[search-intro]
+	other = "Search every project, devlog and page on this site."
+
+[search-placeholder]
+	other = "Type a word, title, or phrase…"
+
+[search-submit]
+	other = "Search"
+
+[search-loading]
+	other = "Searching…"
+
+[search-result]
+	other = "result for"
+
+[search-results]
+	other = "results for"
+
+[search-none]
+	other = "No results found. Try a shorter or different word."
+
+[search-unavailable]
+	other = "Search is unavailable right now."
+
+[search-more]
+	other = "Load more results"
+
 [hire-me]
 	other = "Hire me"
 

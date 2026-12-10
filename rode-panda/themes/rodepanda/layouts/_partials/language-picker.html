@@ -1,12 +1,12 @@
 {{- $page := . -}}
 {{- $other := false -}}
-{{- range site.Sites -}}
-    {{- if ne .Language.Lang $page.Lang }}{{ $other = . }}{{ end -}}
+{{- range hugo.Sites -}}
+    {{- if ne .Language.Name $page.Lang }}{{ $other = . }}{{ end -}}
 {{- end -}}
 {{- with $other -}}
 {{- $target := .Home -}}
 {{- range $page.AllTranslations -}}
-    {{- if eq .Lang $other.Language.Lang }}{{ $target = . }}{{ end -}}
+    {{- if eq .Lang $other.Language.Name }}{{ $target = . }}{{ end -}}
 {{- end -}}
-<a class="lang-link" href="{{ $target.RelPermalink }}" hreflang="{{ $other.Language.Lang }}" lang="{{ $other.Language.Lang }}">{{ $other.Language.LanguageName }}</a>
+<a class="lang-link" href="{{ $target.RelPermalink }}" hreflang="{{ $other.Language.Name }}" lang="{{ $other.Language.Name }}">{{ $other.Language.Label }}</a>
 {{- end -}}

@@ -1,4 +1,4 @@
-{{- $langCode := site.Language.LanguageCode | default site.Language.Lang -}}
+{{- $langCode := site.Language.Locale | default site.Language.Name -}}
 {{- $siteURL := site.Home.Permalink -}}
 {{- $canonical := partial "func/canonical.html" . -}}
 {{- $desc := partial "func/description.html" . -}}
